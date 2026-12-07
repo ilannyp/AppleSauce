@@ -8,6 +8,7 @@ public class PlayerController : MonoBehaviour
         Idle,
         Running,
         Jumping,
+        Falling,
         Hitting,
         Sliding,
         Dead
@@ -82,62 +83,68 @@ public class PlayerController : MonoBehaviour
     {
         if (!isGrounded)
         {
-            currentState = PlayerState.Jumping;
-            animator.SetBool("isJumping", true);
-        }
-        if (currentState == PlayerState.Idle)
-        {
-            if(moveInput.x != 0 && isGrounded)
+            if(rb.linearVelocity.y <= 0)
             {
-                currentState = PlayerState.Running;
-                animator.SetBool("isRunning", true);
+                currentState = PlayerState.Falling;
+                animator.SetBool("isFalling", true);
+                animator.SetBool("isJumping", false);
+            }
+            else
+            {
+                currentState = PlayerState.Jumping;
+                animator.SetBool("isJumping", true);
             }
         }
-        else if(currentState == PlayerState.Running)
+        switch (currentState)
         {
-            if (moveInput.x == 0 && isGrounded)
-            {
-                currentState = PlayerState.Sliding;
-                animator.SetBool("isRunning", false);
-                animator.SetBool("isSliding", true);
-            }
-        }
-        else if(currentState == PlayerState.Sliding)
-        {
-            if(moveInput.x != 0 && isGrounded)
-            {
-                currentState = PlayerState.Running;
-                animator.SetBool("isRunning", true);
-                animator.SetBool("isSliding", false);
-            }
-            else if(isGrounded && rb.linearVelocity.x == 0)
-            {
-                currentState = PlayerState.Idle;
-                animator.SetBool("isSliding", false);
-            }
 
-        }
-        else if (currentState == PlayerState.Jumping)
-        {
-            if (isGrounded)
-            {
-                if(rb.linearVelocityX == 0)
+            case PlayerState.Idle:
+                if (moveInput.x != 0 && isGrounded)
                 {
-                    animator.SetBool("isRunning", false);
-                    currentState = PlayerState.Idle;
-                }
-                else
-                {
+                    currentState = PlayerState.Running;
                     animator.SetBool("isRunning", true);
-                    currentState = PlayerState.Running; 
                 }
-                    animator.SetBool("isJumping", false);
-            }
+                break;
+            case PlayerState.Running:
+                if (moveInput.x == 0 && isGrounded)
+                {
+                    currentState = PlayerState.Sliding;
+                    animator.SetBool("isRunning", false);
+                    animator.SetBool("isSliding", true);
+                }
+                break;
+            case PlayerState.Sliding:
+
+                if (moveInput.x != 0 && isGrounded)
+                {
+                    currentState = PlayerState.Running;
+                    animator.SetBool("isRunning", true);
+                    animator.SetBool("isSliding", false);
+                }
+                else if (isGrounded && rb.linearVelocity.x == 0)
+                {
+                    currentState = PlayerState.Idle;
+                    animator.SetBool("isSliding", false);
+                }
+                break;
+            case PlayerState.Falling:
+                if (isGrounded)
+                {
+                    if (rb.linearVelocityX == 0)
+                    {
+                        animator.SetBool("isRunning", false);
+                        currentState = PlayerState.Idle;
+                    }
+                    else
+                    {
+                        animator.SetBool("isRunning", true);
+                        currentState = PlayerState.Running;
+                    }
+                    animator.SetBool("isFalling", false);
+                }
+                break;
         }
         
-
-
-
         if (moveInput.x > 0)
         {
             GetComponent<SpriteRenderer>().flipX = false;
