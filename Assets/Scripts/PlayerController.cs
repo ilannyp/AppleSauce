@@ -7,15 +7,13 @@ public class PlayerController : MonoBehaviour
     [Header("Ground Check Settings")]
     [SerializeField] 
     Transform groundObj;
-    [SerializeField] 
-    float groundCheckRadius = 0.2f;
-    [SerializeField] 
-    LayerMask groundLayer;
+
 
     [Header("Movement Settings")]
 
     [SerializeField]
     float velocity;
+    [SerializeField]
     float jumpForce = 16f;
 
     public bool isGrounded;
@@ -32,27 +30,44 @@ public class PlayerController : MonoBehaviour
     public void OnMove(InputValue value)
     {
         moveInput = value.Get<Vector2>();
+
     }
-    public void onJump(InputValue value)
+    
+    public void OnJump(InputValue value)
     {
         if (value.isPressed && isGrounded)
-        {
-            Debug.Log("Jumping");
+        { 
+           // Debug.Log("Jumping");
             // !! ZERO OUT THE Y VELOCITY ELSE KENA JUMP BOOST !!
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0f);
             rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
         }
     }
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        if(collision.gameObject.CompareTag("Ground"))
+        {
+            isGrounded = true;
+        }
+    }
+    private void OnCollisionExit2D(Collision2D collision)
+    {
+        if(collision.gameObject.CompareTag("Ground"))
+        {
+            isGrounded = false;
+        }
+    }
     // Update is called once per frame
     void Update()
     {
-        isGrounded = Physics2D.OverlapCircle(groundObj.position, groundCheckRadius, groundLayer);
-
+     
     }
     private void FixedUpdate()
     {
+        
         float verticalVelocity = rb.linearVelocity.y;
         rb.linearVelocity = new Vector2(moveInput.x * velocity, verticalVelocity);
-        
+       // Debug.Log("Velocity: " + rb.linearVelocity);
+
     }
 }
