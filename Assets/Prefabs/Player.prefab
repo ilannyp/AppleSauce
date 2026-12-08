@@ -254,6 +254,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6749890776355457727}
   - component: {fileID: 3198787260739703008}
+  - component: {fileID: 5118371024175557964}
   m_Layer: 3
   m_Name: PlayerAttackHitbox
   m_TagString: PlayerAttack
@@ -322,3 +323,15 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.2140986, y: 0.35605726}
   m_EdgeRadius: 0
+--- !u!114 &5118371024175557964
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6106516266372437690}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8a9a59d00058c7468e14d4bb582035c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'

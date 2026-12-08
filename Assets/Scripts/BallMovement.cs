@@ -4,8 +4,9 @@ public class BallMovement : MonoBehaviour
 {
     bool roundStarted;
     bool isHit;
+    bool whoLastHit;
     Rigidbody2D rb;
-    [SerializeField] Vector3 ballDirection;
+    [SerializeField] public Vector2 ballDirection;
     [SerializeField] float ballSpeed;
     [SerializeField] float baseBallSpeed, maxBallSpeed;
 
@@ -18,7 +19,7 @@ public class BallMovement : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        ballDirection = new Vector3(0f, -1f, 0f);
+        ballDirection = new Vector2(0f, -1f);
         baseBallSpeed = 2;
         maxBallSpeed = 100;
         ballSpeed = baseBallSpeed;
@@ -26,8 +27,8 @@ public class BallMovement : MonoBehaviour
 
     void FixedUpdate()
     {
-        ballDirection.z = ballDirection.y;
-        rb.linearVelocity = ballDirection.normalized * ballSpeed;
+        
+        rb.linearVelocity = ballDirection * ballSpeed;
     }
     private void OnCollisionEnter2D(Collision2D collision)
     {
@@ -51,9 +52,13 @@ public class BallMovement : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("PlayerAttack"))
         {
-            ballDirection = Vector3.Normalize(transform.position - collision.gameObject.transform.position);
+            //ballDirection = Vector2.Normalize(transform.position - collision.gameObject.transform.position);
             ballSpeed += 6;
             ballSpeed = Mathf.Clamp(ballSpeed, baseBallSpeed, maxBallSpeed);
         }
+    }
+    public void SetWhoLastHit(bool who)
+    {
+        whoLastHit = who;   
     }
 }

@@ -1,11 +1,20 @@
 using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using static UnityEngine.Rendering.DebugUI;
 
 public class PlayerController : MonoBehaviour
 {
     private static WaitForSeconds attackLength = new(0.3f);
     private static WaitForSeconds attackCooldown = new(0.5f);
+    enum BallDirection
+    {
+        Up,
+        Down,
+        Left,
+        Right
+    }
     enum PlayerState
     {
         Idle,
@@ -19,8 +28,6 @@ public class PlayerController : MonoBehaviour
     Rigidbody2D rb;
     [SerializeField] PlayerState currentState;
     [Header("Component Settings")]
-    [SerializeField] 
-    Transform groundObj;
     [SerializeField]
     BoxCollider2D playerHitbox;
     [SerializeField]
@@ -44,7 +51,10 @@ public class PlayerController : MonoBehaviour
     Animator animator;
 
     // Based on what button is pressed
-    Vector2 moveInput;  
+    Vector2 moveInput;
+
+    Vector2 ballDirection;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -58,6 +68,8 @@ public class PlayerController : MonoBehaviour
 
     public void OnMove(InputValue value)
     {
+        Debug.Log("OnMove");
+
         moveInput = value.Get<Vector2>();
     }
     
@@ -73,6 +85,7 @@ public class PlayerController : MonoBehaviour
     }
     public void OnAttack(InputValue value)
     {
+        Debug.Log("OnAttack");
         if (value.isPressed && canAttack)
         {
             StartCoroutine(PlayerAttack());
@@ -82,6 +95,7 @@ public class PlayerController : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Ball"))
         {
+
             //Debug.Log("Hit Ball");
         }
     }
@@ -179,13 +193,11 @@ public class PlayerController : MonoBehaviour
         
         if (moveInput.x > 0)
         {
-            //GetComponent<SpriteRenderer>().flipX = false;
             transform.rotation = Quaternion.Euler(0, 0, 0);
             isFacingRight = true;
         }
         else if (moveInput.x < 0)
         {
-            //GetComponent<SpriteRenderer>().flipX = true;
             transform.rotation = Quaternion.Euler(0, 180, 0);
             isFacingRight = false;
         }
@@ -204,6 +216,34 @@ public class PlayerController : MonoBehaviour
         // Debug.Log("Velocity: " + rb.linearVelocity);
 
     }
+    public void SetBallDirection()
+    {
+        ballDirection = new Vector2(0f, 0f);
+        if(isFacingRight)
+        {
+            ballDirection.x = 1f;
+        }
+        else
+        {
+            ballDirection.x = -1f;
+        }
+        if(moveInput.y > 0)
+        {
+            ballDirection.y = 1f;
+        }
+        else if (moveInput.y < 0)
+        {
+            ballDirection.y = -1f;
+        }
+        else
+        {
+            ballDirection.y = 0f;
+        }
+    }
+    public Vector2 GetBallDirection()
+    {
+        return ballDirection;
+    }
     IEnumerator PlayerAttack()
     {
         currentState = PlayerState.Hitting;
@@ -219,6 +259,30 @@ public class PlayerController : MonoBehaviour
         yield return attackCooldown;
         canAttack = true;
 
+    }
+
+    public void OnNewMove(InputValue inputValue)
+    {
+        moveInput = inputValue.Get<Vector2>();
+    }
+
+    public void OnNewAttack(InputValue inputValue)
+    {
+        if (inputValue.isPressed && canAttack)
+        {
+            StartCoroutine(PlayerAttack());
+        }
+    }
+
+    public void OnNewJump(InputValue inputValue)
+    {
+        if (inputValue.isPressed && isGrounded)
+        {
+            // Debug.Log("Jumping");
+            // !! ZERO OUT THE Y VELOCITY ELSE KENA JUMP BOOST !!
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0f);
+            rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
+        }
     }
 
 }
