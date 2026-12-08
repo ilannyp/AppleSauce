@@ -1,0 +1,46 @@
+using NUnit.Framework;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class SubMenuManager : MonoBehaviour
+{
+    enum SubMenuStates
+    {
+        PauseMenu_SMS = 0,
+        Settings_SMS,
+        Controls_SMS,
+        Clear_SMS,
+    }
+    [SerializeField] SubMenuStates submenuState;
+    [SerializeField]
+    List<GameObject> submenu = new List<GameObject>(3);
+    [SerializeField]
+    GameObject backgroundBuffer;
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        submenuState = SubMenuStates.Clear_SMS;
+    }
+
+    public void SetSubMenuState(int state)
+    {
+        if((SubMenuStates)state < SubMenuStates.Clear_SMS)
+        {
+            submenu[(int)submenuState].SetActive(false);
+            submenu[state].SetActive(true);
+            backgroundBuffer.SetActive(true);
+        }
+        else
+        {
+            submenu[(int)submenuState].SetActive(false);
+            backgroundBuffer.SetActive(false);
+        }
+        submenuState = (SubMenuStates)state;
+    }
+    public void ExitMainMenu()
+    {
+        if(GameStateManager.Instance)
+            GameStateManager.Instance.SetGameState((int)GameStateManager.GameState.MainMenu_GS);
+    }
+}
