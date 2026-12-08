@@ -28,8 +28,6 @@ public class PlayerController : MonoBehaviour
     Rigidbody2D rb;
     [SerializeField] PlayerState currentState;
     [Header("Component Settings")]
-    [SerializeField] 
-    Transform groundObj;
     [SerializeField]
     BoxCollider2D playerHitbox;
     [SerializeField]
@@ -195,13 +193,11 @@ public class PlayerController : MonoBehaviour
         
         if (moveInput.x > 0)
         {
-            //GetComponent<SpriteRenderer>().flipX = false;
             transform.rotation = Quaternion.Euler(0, 0, 0);
             isFacingRight = true;
         }
         else if (moveInput.x < 0)
         {
-            //GetComponent<SpriteRenderer>().flipX = true;
             transform.rotation = Quaternion.Euler(0, 180, 0);
             isFacingRight = false;
         }
@@ -267,13 +263,11 @@ public class PlayerController : MonoBehaviour
 
     public void OnNewMove(InputValue inputValue)
     {
-        Debug.Log("OnNewMove");
         moveInput = inputValue.Get<Vector2>();
     }
 
     public void OnNewAttack(InputValue inputValue)
     {
-        Debug.Log("OnNewAttack");
         if (inputValue.isPressed && canAttack)
         {
             StartCoroutine(PlayerAttack());

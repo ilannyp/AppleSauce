@@ -4,6 +4,7 @@ public class BallMovement : MonoBehaviour
 {
     bool roundStarted;
     bool isHit;
+    bool whoLastHit;
     Rigidbody2D rb;
     [SerializeField] public Vector2 ballDirection;
     [SerializeField] float ballSpeed;
@@ -55,5 +56,9 @@ public class BallMovement : MonoBehaviour
             ballSpeed += 6;
             ballSpeed = Mathf.Clamp(ballSpeed, baseBallSpeed, maxBallSpeed);
         }
+    }
+    public void SetWhoLastHit(bool who)
+    {
+        whoLastHit = who;   
     }
 }
