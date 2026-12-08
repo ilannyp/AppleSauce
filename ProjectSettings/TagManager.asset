@@ -48,6 +48,9 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: CameraSortingLayer
+    uniqueID: 1581617379
+    locked: 0
   m_RenderingLayers:
   - Default
   m_MigratedRenderPipelines: []

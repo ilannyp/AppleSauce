@@ -32,26 +32,26 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0.69, y: 1.62}
     - _SwirlTex:
-        m_Texture: {fileID: 2800000, guid: 0509ce7cc3cd0544589c61f08e136ff5, type: 3}
+        m_Texture: {fileID: 2800000, guid: 505707be2c81fa24f91343dc70705d36, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0.27, y: 0}
     m_Ints: []
     m_Floats:
     - _ArmCount: 2
-    - _BorderFade: 0.104
+    - _BorderFade: 0.5
     - _PixelDensity: 256
     - _SpinSpeed: 0.001
     - _Swirl2Radius: 0.23
-    - _Swirl2Speed: 0.1
-    - _Swirl2Strength: 4.3
+    - _Swirl2Speed: 1
+    - _Swirl2Strength: 13.74
     - _SwirlRadius: 0.5
-    - _SwirlStrength: 0
+    - _SwirlStrength: 2.04
     - _TwinkleSpeed: 0.01
     m_Colors:
-    - _CoreColor: {r: 0.12237648, g: 0.058823533, b: 0.3019608, a: 1}
-    - _EdgeColor: {r: 0.003384436, g: 0.0030037384, b: 0.042452842, a: 1}
-    - _Swirl2Center: {r: 0.31, g: 0.57, b: 0, a: 0}
-    - _Swirl2Color: {r: 0.5650533, g: 0.28144044, b: 1.1670828, a: 1}
+    - _CoreColor: {r: 0.14424056, g: 0.058823533, b: 0.3019608, a: 1}
+    - _EdgeColor: {r: 0, g: 0, b: 0, a: 1}
+    - _Swirl2Center: {r: 0.5, g: 0.5, b: 0, a: 0}
+    - _Swirl2Color: {r: 1, g: 1, b: 1, a: 1}
     - _SwirlCenter: {r: 0.5, g: 0.5, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
