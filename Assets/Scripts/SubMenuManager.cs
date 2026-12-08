@@ -1,5 +1,6 @@
 using NUnit.Framework;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -27,7 +28,8 @@ public class SubMenuManager : MonoBehaviour
     {
         if((SubMenuStates)state < SubMenuStates.Clear_SMS)
         {
-            submenu[(int)submenuState].SetActive(false);
+            if(submenuState != SubMenuStates.Clear_SMS)
+                submenu[(int)submenuState].SetActive(false);
             submenu[state].SetActive(true);
             backgroundBuffer.SetActive(true);
         }
@@ -42,5 +44,19 @@ public class SubMenuManager : MonoBehaviour
     {
         if(GameStateManager.Instance)
             GameStateManager.Instance.SetGameState((int)GameStateManager.GameState.MainMenu_GS);
+    }
+    public void OnOpenPauseMenu(InputValue value)
+    {
+        if (value.isPressed)
+        {
+            if(submenuState == SubMenuStates.Clear_SMS)
+            {
+                SetSubMenuState((int)SubMenuStates.PauseMenu_SMS);
+            }
+            else
+            {
+                SetSubMenuState((int)SubMenuStates.Clear_SMS);
+            }
+        }
     }
 }
