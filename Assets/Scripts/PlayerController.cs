@@ -1,8 +1,11 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
 {
+    private static WaitForSeconds _waitForSeconds0_5 = new(0.5f);
+    private static WaitForSeconds attackCooldown = new(0.5f);
     enum PlayerState
     {
         Idle,
@@ -15,10 +18,13 @@ public class PlayerController : MonoBehaviour
     }
     Rigidbody2D rb;
     PlayerState currentState;
-    [Header("Ground Check Settings")]
+    [Header("Component Settings")]
     [SerializeField] 
     Transform groundObj;
-
+    [SerializeField]
+    BoxCollider2D playerHitbox;
+    [SerializeField]
+    BoxCollider2D attackHitbox;
 
     [Header("Movement Settings")]
     [SerializeField]
@@ -30,8 +36,11 @@ public class PlayerController : MonoBehaviour
     [SerializeField]
     float jumpForce = 16f;
 
+    [Header("Boolean Checks")]
     public bool isGrounded;
-
+    bool canAttack;
+    bool isAttacking;
+    bool isFacingRight;
     Animator animator;
 
     // Based on what button is pressed
@@ -42,6 +51,9 @@ public class PlayerController : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
         currentState = PlayerState.Idle;
+        canAttack = true;
+        isAttacking = false;
+        isFacingRight = true;
     }
 
     public void OnMove(InputValue value)
@@ -60,6 +72,20 @@ public class PlayerController : MonoBehaviour
             rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
         }
     }
+    public void OnAttack(InputValue value)
+    {
+        if (value.isPressed && canAttack)
+        {
+            StartCoroutine(PlayerAttack());
+        }
+    }
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.gameObject.CompareTag("Ball"))
+        {
+            //Debug.Log("Hit Ball");
+        }
+    }
     private void OnCollisionEnter2D(Collision2D collision)
     {
         if(collision.gameObject.CompareTag("Ground"))
@@ -73,11 +99,14 @@ public class PlayerController : MonoBehaviour
         {
             isGrounded = false;
         }
+        
     }
+  
     // Update is called once per frame
     void Update()
     {
-     
+       
+       // Debug.Log("Current State: " + currentState);
     }
     void CharacterAnimation()
     {
@@ -143,22 +172,29 @@ public class PlayerController : MonoBehaviour
                     animator.SetBool("isFalling", false);
                 }
                 break;
+            case PlayerState.Hitting:
+               
+                break;
         }
         
         if (moveInput.x > 0)
         {
-            GetComponent<SpriteRenderer>().flipX = false;
+            //GetComponent<SpriteRenderer>().flipX = false;
+            transform.rotation = Quaternion.Euler(0, 0, 0);
+            isFacingRight = true;
         }
         else if (moveInput.x < 0)
         {
-
-            GetComponent<SpriteRenderer>().flipX = true;
+            //GetComponent<SpriteRenderer>().flipX = true;
+            transform.rotation = Quaternion.Euler(0, 180, 0);
+            isFacingRight = false;
         }
 
     }
     private void FixedUpdate()
     {
         float verticalVelocity = rb.linearVelocity.y;
+        animator.SetFloat("velY", verticalVelocity);
         float targetHorizontalVelocity = moveInput.x * maxSpeed;
         // rate of change of velocity based on whether the player is accelerating or decelerating
         float rate = Mathf.Abs(targetHorizontalVelocity) > 0.01f ? accVelocity : decVelocity;
@@ -168,4 +204,22 @@ public class PlayerController : MonoBehaviour
         // Debug.Log("Velocity: " + rb.linearVelocity);
 
     }
+    IEnumerator PlayerAttack()
+    {
+        currentState = PlayerState.Hitting;
+        canAttack = false;
+        isAttacking = true;
+        attackHitbox.gameObject.SetActive(true);
+        animator.Play("KnuckleAttack");
+        yield return _waitForSeconds0_5;
+        animator.Play("KnuckleIdle");
+        attackHitbox.gameObject.SetActive(false);
+        currentState = PlayerState.Idle;
+        isAttacking = false;
+        yield return attackCooldown;
+        canAttack = true;
+
+    }
+
 }
+
