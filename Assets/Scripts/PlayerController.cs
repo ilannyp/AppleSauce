@@ -1,4 +1,5 @@
 using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using static UnityEngine.Rendering.DebugUI;
@@ -7,6 +8,13 @@ public class PlayerController : MonoBehaviour
 {
     private static WaitForSeconds attackLength = new(0.3f);
     private static WaitForSeconds attackCooldown = new(0.5f);
+    enum BallDirection
+    {
+        Up,
+        Down,
+        Left,
+        Right
+    }
     enum PlayerState
     {
         Idle,
@@ -45,7 +53,10 @@ public class PlayerController : MonoBehaviour
     Animator animator;
 
     // Based on what button is pressed
-    Vector2 moveInput;  
+    Vector2 moveInput;
+
+    Vector2 ballDirection;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -86,6 +97,7 @@ public class PlayerController : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Ball"))
         {
+
             //Debug.Log("Hit Ball");
         }
     }
@@ -207,6 +219,34 @@ public class PlayerController : MonoBehaviour
         CharacterAnimation();
         // Debug.Log("Velocity: " + rb.linearVelocity);
 
+    }
+    public void SetBallDirection()
+    {
+        ballDirection = new Vector2(0f, 0f);
+        if(isFacingRight)
+        {
+            ballDirection.x = 1f;
+        }
+        else
+        {
+            ballDirection.x = -1f;
+        }
+        if(moveInput.y > 0)
+        {
+            ballDirection.y = 1f;
+        }
+        else if (moveInput.y < 0)
+        {
+            ballDirection.y = -1f;
+        }
+        else
+        {
+            ballDirection.y = 0f;
+        }
+    }
+    public Vector2 GetBallDirection()
+    {
+        return ballDirection;
     }
     IEnumerator PlayerAttack()
     {
