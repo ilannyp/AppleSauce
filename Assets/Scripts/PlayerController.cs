@@ -17,7 +17,7 @@ public class PlayerController : MonoBehaviour
         Dead
     }
     Rigidbody2D rb;
-    PlayerState currentState;
+    [SerializeField] PlayerState currentState;
     [Header("Component Settings")]
     [SerializeField] 
     Transform groundObj;
@@ -86,7 +86,7 @@ public class PlayerController : MonoBehaviour
             //Debug.Log("Hit Ball");
         }
     }
-    private void OnCollisionEnter2D(Collision2D collision)
+    private void OnCollisionStay2D(Collision2D collision)
     {
         if(collision.gameObject.CompareTag("Ground"))
         {

@@ -131,7 +131,7 @@ GameObject:
   - component: {fileID: 294585981}
   m_Layer: 3
   m_Name: PlayerAttackHitbox
-  m_TagString: Untagged
+  m_TagString: PlayerAttack
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -166,7 +166,7 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
@@ -1258,7 +1258,7 @@ GameObject:
   - component: {fileID: 1898252856}
   - component: {fileID: 1898252857}
   m_Layer: 9
-  m_Name: Circle
+  m_Name: Ball
   m_TagString: Ball
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1288,8 +1288,8 @@ Rigidbody2D:
     serializedVersion: 2
     m_Bits: 0
   m_Interpolate: 0
-  m_SleepingMode: 1
-  m_CollisionDetection: 0
+  m_SleepingMode: 0
+  m_CollisionDetection: 1
   m_Constraints: 0
 --- !u!58 &1898252852
 CircleCollider2D:
@@ -1339,6 +1339,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5f3e6a88d63ded14aa0a2263c28376c6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BallMovement
+  ballDirection: {x: 0, y: 0, z: 0}
+  ballSpeed: 0
 --- !u!212 &1898252854
 SpriteRenderer:
   serializedVersion: 3
@@ -1522,6 +1524,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 770b5b0425e4a204592b33becaa5ce73, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
+  currentState: 0
   groundObj: {fileID: 728235548}
   playerHitbox: {fileID: 2105679585}
   attackHitbox: {fileID: 294585981}
