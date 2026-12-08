@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using static UnityEngine.Rendering.DebugUI;
 
 public class PlayerController : MonoBehaviour
 {
@@ -58,6 +59,8 @@ public class PlayerController : MonoBehaviour
 
     public void OnMove(InputValue value)
     {
+        Debug.Log("OnMove");
+
         moveInput = value.Get<Vector2>();
     }
     
@@ -73,6 +76,7 @@ public class PlayerController : MonoBehaviour
     }
     public void OnAttack(InputValue value)
     {
+        Debug.Log("OnAttack");
         if (value.isPressed && canAttack)
         {
             StartCoroutine(PlayerAttack());
@@ -219,6 +223,32 @@ public class PlayerController : MonoBehaviour
         yield return attackCooldown;
         canAttack = true;
 
+    }
+
+    public void OnNewMove(InputValue inputValue)
+    {
+        Debug.Log("OnNewMove");
+        moveInput = inputValue.Get<Vector2>();
+    }
+
+    public void OnNewAttack(InputValue inputValue)
+    {
+        Debug.Log("OnNewAttack");
+        if (inputValue.isPressed && canAttack)
+        {
+            StartCoroutine(PlayerAttack());
+        }
+    }
+
+    public void OnNewJump(InputValue inputValue)
+    {
+        if (inputValue.isPressed && isGrounded)
+        {
+            // Debug.Log("Jumping");
+            // !! ZERO OUT THE Y VELOCITY ELSE KENA JUMP BOOST !!
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0f);
+            rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
+        }
     }
 
 }
