@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
 {
-    private static WaitForSeconds _waitForSeconds0_5 = new(0.5f);
+    private static WaitForSeconds attackLength = new(0.3f);
     private static WaitForSeconds attackCooldown = new(0.5f);
     enum PlayerState
     {
@@ -17,7 +17,7 @@ public class PlayerController : MonoBehaviour
         Dead
     }
     Rigidbody2D rb;
-    PlayerState currentState;
+    [SerializeField] PlayerState currentState;
     [Header("Component Settings")]
     [SerializeField] 
     Transform groundObj;
@@ -59,7 +59,6 @@ public class PlayerController : MonoBehaviour
     public void OnMove(InputValue value)
     {
         moveInput = value.Get<Vector2>();
-
     }
     
     public void OnJump(InputValue value)
@@ -86,7 +85,7 @@ public class PlayerController : MonoBehaviour
             //Debug.Log("Hit Ball");
         }
     }
-    private void OnCollisionEnter2D(Collision2D collision)
+    private void OnCollisionStay2D(Collision2D collision)
     {
         if(collision.gameObject.CompareTag("Ground"))
         {
@@ -112,6 +111,7 @@ public class PlayerController : MonoBehaviour
     {
         if (!isGrounded)
         {
+            animator.SetBool("isRunning", false);
             if(rb.linearVelocity.y <= 0)
             {
                 currentState = PlayerState.Falling;
@@ -211,7 +211,7 @@ public class PlayerController : MonoBehaviour
         isAttacking = true;
         attackHitbox.gameObject.SetActive(true);
         animator.Play("KnuckleAttack");
-        yield return _waitForSeconds0_5;
+        yield return attackLength;
         animator.Play("KnuckleIdle");
         attackHitbox.gameObject.SetActive(false);
         currentState = PlayerState.Idle;
