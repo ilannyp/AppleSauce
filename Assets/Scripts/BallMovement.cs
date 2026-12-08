@@ -20,7 +20,7 @@ public class BallMovement : MonoBehaviour
     {
         ballDirection = new Vector3(0f, -1f, 0f);
         baseBallSpeed = 2;
-        maxBallSpeed = 25;
+        maxBallSpeed = 100;
         ballSpeed = baseBallSpeed;
     }
 
@@ -52,8 +52,8 @@ public class BallMovement : MonoBehaviour
         if (collision.gameObject.CompareTag("PlayerAttack"))
         {
             ballDirection = Vector3.Normalize(transform.position - collision.gameObject.transform.position);
-            ballSpeed += 2;
-            Mathf.Clamp(ballSpeed, baseBallSpeed, maxBallSpeed);
+            ballSpeed += 6;
+            ballSpeed = Mathf.Clamp(ballSpeed, baseBallSpeed, maxBallSpeed);
         }
     }
 }
