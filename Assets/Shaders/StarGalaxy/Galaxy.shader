@@ -25,7 +25,8 @@ Shader "Custom/AnimatedGalaxy"
     }
     SubShader
     {
-        Tags { "RenderType"="Opaque" "Queue"="Geometry" }
+        // DisableBatching ensures unity_ObjectToWorld always keeps your exact Transform Scale
+        Tags { "RenderType"="Opaque" "Queue"="Geometry" "DisableBatching"="True" }
         LOD 100
 
         Pass
@@ -45,12 +46,11 @@ Shader "Custom/AnimatedGalaxy"
             {
                 float2 uv : TEXCOORD0;
                 float4 vertex : SV_POSITION;
+                nointerpolation float2 gridRes : TEXCOORD1; // Constant across entire mesh!
             };
 
-            // Pixelation Property
             float _PixelDensity;
 
-            // Original Galaxy Properties
             sampler2D _MainTex;
             float4 _MainTex_ST;
             sampler2D _StarTex;
@@ -63,7 +63,6 @@ Shader "Custom/AnimatedGalaxy"
             float _TwinkleSpeed;
             float _BorderFade;
 
-            // Independent Extra Swirl Properties
             sampler2D _SwirlTex;
             float4 _SwirlTex_ST;
             float4 _Swirl2Color;
@@ -72,7 +71,6 @@ Shader "Custom/AnimatedGalaxy"
             float _Swirl2Strength;
             float _Swirl2Speed;
 
-            // Rotates UVs around (0.5, 0.5)
             float2 RotateUV(float2 uv, float angle)
             {
                 float s = sin(angle);
@@ -82,7 +80,6 @@ Shader "Custom/AnimatedGalaxy"
                 return uv + 0.5;
             }
 
-            // Rotates UVs around a custom XY center
             float2 RotateUVAt(float2 uv, float2 center, float angle)
             {
                 float s = sin(angle);
@@ -92,7 +89,6 @@ Shader "Custom/AnimatedGalaxy"
                 return uv + center;
             }
 
-            // Folds UVs smoothly (0 -> 1 -> 0) so non-seamless textures never cut at borders
             float2 SeamlessUV(float2 uv)
             {
                 return 1.0 - abs(frac(uv * 0.5) * 2.0 - 1.0);
@@ -103,25 +99,27 @@ Shader "Custom/AnimatedGalaxy"
                 v2f o;
                 o.vertex = UnityObjectToClipPos(v.vertex);
                 o.uv = v.uv;
+
+                // Extract exact Transform X and Y scale once per vertex
+                float scaleX = length(float3(unity_ObjectToWorld[0].x, unity_ObjectToWorld[1].x, unity_ObjectToWorld[2].x));
+                float scaleY = length(float3(unity_ObjectToWorld[0].y, unity_ObjectToWorld[1].y, unity_ObjectToWorld[2].y));
+                float aspect = scaleX / max(scaleY, 0.0001);
+
+                float baseRes = floor(_PixelDensity);
+                o.gridRes = max(float2(baseRes, round(baseRes / aspect)), 1.0);
                 return o;
             }
 
             fixed4 frag (v2f i) : SV_Target
             {
-                // ==========================================
                 // 0. RETRO PIXELATION SNAP
-                // ==========================================
                 float2 uv = i.uv;
                 if (_PixelDensity >= 1.0)
                 {
-                    float res = floor(_PixelDensity);
-                    // + 0.5 samples from the center of each pixel block to avoid edge bleeding
-                    uv = (floor(uv * res) + 0.5) / res;
+                    uv = (floor(uv * i.gridRes) + 0.5) / i.gridRes;
                 }
 
-                // ==========================================
                 // 1. ORIGINAL GALAXY & STARS
-                // ==========================================
                 float2 centeredUV = uv - 0.5;
                 float dist = length(centeredUV);
                 
@@ -130,8 +128,8 @@ Shader "Custom/AnimatedGalaxy"
 
                 float2 nebulaUV = swirledUV * _MainTex_ST.xy + _MainTex_ST.zw;
 
-                float noise1 = tex2D(_MainTex, SeamlessUV(nebulaUV + float2(_Time.x * 0.1, 0))).r;
-                float noise2 = tex2D(_MainTex, SeamlessUV(nebulaUV * 1.5 - float2(0, _Time.x * 0.15))).r;
+                float noise1 = tex2Dlod(_MainTex, float4(SeamlessUV(nebulaUV + float2(_Time.x * 0.1, 0)), 0, 0)).r;
+                float noise2 = tex2Dlod(_MainTex, float4(SeamlessUV(nebulaUV * 1.5 - float2(0, _Time.x * 0.15)), 0, 0)).r;
                 float nebula = noise1 * noise2 * 2.0;
 
                 fixed4 galaxyCol = lerp(_CoreColor, _EdgeColor, saturate(dist * 2.2)) * nebula;
@@ -140,15 +138,13 @@ Shader "Custom/AnimatedGalaxy"
                 float2 starUV1 = SeamlessUV(RotateUV(baseStarUV, _Time.y * _SpinSpeed * 0.4));
                 float2 starUV2 = SeamlessUV(RotateUV(baseStarUV * 1.5, -_Time.y * _SpinSpeed * 0.2));
                 
-                float stars1 = tex2D(_StarTex, starUV1).r;
-                float stars2 = tex2D(_StarTex, starUV2).r;
+                float stars1 = tex2Dlod(_StarTex, float4(starUV1, 0, 0)).r;
+                float stars2 = tex2Dlod(_StarTex, float4(starUV2, 0, 0)).r;
                 
                 float twinkle = sin(_Time.y * _TwinkleSpeed + uv.x * 20.0) * 0.5 + 0.5;
                 float finalStars = (stars1 + stars2 * twinkle) * 1.5;
 
-                // ==========================================
                 // 2. INDEPENDENT EXTRA SWIRL LAYER
-                // ==========================================
                 float2 s2Center = _Swirl2Center.xy;
                 float s2Dist = length(uv - s2Center);
                 float s2NormDist = saturate(s2Dist / max(_Swirl2Radius, 0.001));
@@ -159,12 +155,10 @@ Shader "Custom/AnimatedGalaxy"
                 float2 s2SwirledUV = RotateUVAt(uv, s2Center, s2Angle);
                 float2 s2TexUV = s2SwirledUV * _SwirlTex_ST.xy + _SwirlTex_ST.zw;
                 
-                fixed4 swirl2Sample = tex2D(_SwirlTex, SeamlessUV(s2TexUV));
+                fixed4 swirl2Sample = tex2Dlod(_SwirlTex, float4(SeamlessUV(s2TexUV), 0, 0));
                 fixed4 extraSwirlCol = swirl2Sample * _Swirl2Color * s2Mask;
 
-                // ==========================================
                 // 3. COMBINE & APPLY OUTER BORDER FADE
-                // ==========================================
                 float edgeMask = 1.0 - smoothstep(0.5 - _BorderFade, 0.5, dist);
 
                 return (galaxyCol + finalStars + extraSwirlCol) * edgeMask;

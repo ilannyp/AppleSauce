@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: FireShader-3C
+  m_Shader: {fileID: 4800000, guid: eda5255ac6e5c514ba242c5ae1046984, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs: []
+    m_Ints: []
+    m_Floats:
+    - _Alpha: 1
+    - _Alpha_Clip_Threshold: 0.2
+    - _Base_Threshold: 0.188
+    - _Brightness: 2
+    - _Flame_Height: 1
+    - _Highlight_Threshold: 0.282
+    - _PixelCount: 128
+    - _Scroll_Direction_B: 0
+    - _Speed: 1
+    m_Colors:
+    - _Background_Color: {r: 0, g: 0, b: 0, a: 1}
+    - _Base_Color: {r: 1, g: 0, b: 1.0000001, a: 1}
+    - _Highlight_Color: {r: 1, g: 0.28235295, b: 1, a: 1}
+    - _Scroll_Direction_A: {r: 0, g: -1, b: 0, a: 0}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

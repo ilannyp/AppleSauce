@@ -12,18 +12,23 @@ public class ShockWaveManager : MonoBehaviour
 
     private Coroutine _shockWaveCoroutine;
 
-    private Material _material;
+    //[SerializeField] private Material _material;
+    [SerializeField] private RawImage _rawImage;
 
-    private static int _waveDistanceFromCenter = Shader.PropertyToID("_WaveDistanceFromCenter");
 
-    private void Awake()
+    private static int _waveDistanceFromCenter = Shader.PropertyToID("_waveDistanceFromCenter");
+
+    private void Awake() 
     {
-        _material = GetComponent<RawImage>().material;
+        if (_rawImage == null)
+        {
+            Debug.LogError($"ShockWaveManager on '{gameObject.name}' is missing its RawImage reference!", this);
+        }
     }
 
     private void Update()
     {
-        // CALL THIS 
+        // REMOVE THIS IN FINAL BUILD JUST RUN CallShockWave()
         if (Keyboard.current.spaceKey.wasPressedThisFrame)
         {
             Debug.Log("I pressed Space");
@@ -37,24 +42,25 @@ public class ShockWaveManager : MonoBehaviour
     {
         _shockWaveCoroutine = StartCoroutine(ShockWaveAction(-0.1f, 1f));
     }
-
+    
     private IEnumerator ShockWaveAction(float startPos, float endPos)
     {
-        _material.SetFloat(_waveDistanceFromCenter, startPos);
+        _rawImage.material.SetFloat(_waveDistanceFromCenter, startPos);
 
         float lerpedAmount = 0f;
 
         float elapsedTime = 0f;
 
-        while(elapsedTime < _shockWaveTime)
+        while (elapsedTime < _shockWaveTime)
         {
             elapsedTime += Time.deltaTime;
 
             lerpedAmount = Mathf.Lerp(startPos, endPos, (elapsedTime / _shockWaveTime));
-            _material.SetFloat(_waveDistanceFromCenter, lerpedAmount);
+            _rawImage.material.SetFloat(_waveDistanceFromCenter, lerpedAmount);
 
             yield return null;
         }
+
     }
 
 }
