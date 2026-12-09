@@ -3,6 +3,7 @@ using UnityEngine;
 public class PlayerAttackHitbox : MonoBehaviour
 {
     PlayerController playerController;
+    [SerializeField] PlayerIdentity playerIdentity;
     BallMovement ballMovement;
     public bool ballHit;
     Freeze freeze;
@@ -17,11 +18,15 @@ public class PlayerAttackHitbox : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Ball") && !ballHit)
         {
+            BallController ball = collision.GetComponent<BallController>();
+            if (ball == null) return;
+
+            ball.RegisterHit(playerIdentity);
             ballHit = true;
             playerController.SetBallDirection();
             ballMovement.ballDirection = playerController.GetBallDirection();  
             freeze.FreezeObjects(1f);
-            Debug.Log("Hitbox Triggered");
+            //Debug.Log("Hitbox Triggered");
         }
     }
 

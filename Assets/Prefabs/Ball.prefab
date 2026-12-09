@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 7504979518099541162}
   - component: {fileID: 4255115330986536181}
   - component: {fileID: 390346992264987678}
+  - component: {fileID: 5976699833446536878}
   - component: {fileID: 2837722520033816389}
   - component: {fileID: 743138012293703029}
   - component: {fileID: 1368498949023653974}
@@ -114,6 +115,18 @@ MonoBehaviour:
   ballSpeed: 0
   baseBallSpeed: 0
   maxBallSpeed: 0
+--- !u!114 &5976699833446536878
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4191152308243876132}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f045789fd0890e14f854edbafaf83a09, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BallController
 --- !u!58 &2837722520033816389
 CircleCollider2D:
   m_ObjectHideFlags: 0

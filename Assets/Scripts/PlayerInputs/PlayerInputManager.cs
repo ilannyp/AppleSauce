@@ -8,7 +8,7 @@ public class PlayerInputManager : MonoBehaviour
 
     private bool wasdJoined = false;
     private bool arrowsJoined = false;
-    private bool gamepadJoined = false;
+    //private bool gamepadJoined = false;
 
     private void Update()
     {
@@ -17,6 +17,8 @@ public class PlayerInputManager : MonoBehaviour
         if (!wasdJoined && Keyboard.current.spaceKey.wasPressedThisFrame)
         {
             var player = PlayerInput.Instantiate(playerPrefab, controlScheme: "WASD", pairWithDevice: Keyboard.current);
+            player.GetComponent<PlayerIdentity>().Initialize(1);
+            player.gameObject.name = "Player 1";
 
             if (spawnPoints.Length > 0)
             {
@@ -29,7 +31,8 @@ public class PlayerInputManager : MonoBehaviour
         if (!arrowsJoined && Keyboard.current.rightCtrlKey.wasPressedThisFrame)
         {
             var player = PlayerInput.Instantiate(playerPrefab, controlScheme: "Arrows", pairWithDevice: Keyboard.current);
-
+            player.GetComponent<PlayerIdentity>().Initialize(2);
+            player.gameObject.name = "Player 2";
             if (spawnPoints.Length > 1)
             {
                 player.transform.position = spawnPoints[1].position;
@@ -38,15 +41,17 @@ public class PlayerInputManager : MonoBehaviour
             arrowsJoined = true;
         }
 
-        foreach (var gamepad in Gamepad.all)
-        {
-            if (gamepad.buttonSouth.wasPressedThisFrame && !gamepadJoined)
-            {
-                PlayerInput.Instantiate(playerPrefab, controlScheme:"Gamepad", pairWithDevice:  gamepad);
 
-                gamepadJoined = true;
-            }
-        }
+        //We lazz to do gamepad support
+        //foreach (var gamepad in Gamepad.all)
+        //{
+        //    if (gamepad.buttonSouth.wasPressedThisFrame && !gamepadJoined)
+        //    {
+        //        PlayerInput.Instantiate(playerPrefab, controlScheme:"Gamepad", pairWithDevice:  gamepad);
+
+        //        gamepadJoined = true;
+        //    }
+        //}
     }
 
 }
