@@ -50,7 +50,10 @@ public class GameStateManager : Singleton<GameStateManager>
     }
 
     #region Match
-
+    public MatchStatus GetMatchStatus()
+    {
+        return matchStatus;
+    }
     public void MatchStart()
     {
         matchStatus = MatchStatus.Ongoing;
@@ -59,18 +62,12 @@ public class GameStateManager : Singleton<GameStateManager>
     public void MatchEnd(MatchStatus newMatchStatus) //only called when there is a win lose or tie
     {
         matchStatus = newMatchStatus;
-
-        switch(matchStatus)
-        {
-            case MatchStatus.Player1Win:
-                break;
-            case MatchStatus.Player2Win:
-                break;
-            case MatchStatus.Tie:
-                break;
-            default:
-                break;
-        }
+        FindAnyObjectByType<SubMenuManager>().SetSubMenuState((int)SubMenuManager.SubMenuStates.GameEnd_SMS);
+    }
+    public void MatchEnd(int newMatchStatus) //only called when there is a win lose or tie
+    {
+        matchStatus = (MatchStatus)newMatchStatus;
+        FindAnyObjectByType<SubMenuManager>().SetSubMenuState((int)SubMenuManager.SubMenuStates.GameEnd_SMS);
     }
     #endregion
 
