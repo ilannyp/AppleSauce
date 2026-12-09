@@ -2,19 +2,14 @@ using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 using static UnityEngine.Rendering.DebugUI;
 
 public class PlayerController : MonoBehaviour
 {
-    private static WaitForSeconds attackLength = new(0.3f);
+    private static WaitForSeconds attackLength = new(0.5f);
     private static WaitForSeconds attackCooldown = new(0.5f);
-    enum BallDirection
-    {
-        Up,
-        Down,
-        Left,
-        Right
-    }
+   
     enum PlayerState
     {
         Idle,
@@ -31,7 +26,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField]
     BoxCollider2D playerHitbox;
     [SerializeField]
-    BoxCollider2D attackHitbox;
+    PlayerAttackHitbox attackHitbox;
 
     [Header("Movement Settings")]
     [SerializeField]
@@ -48,6 +43,9 @@ public class PlayerController : MonoBehaviour
     bool canAttack;
     bool isAttacking;
     bool isFacingRight;
+
+
+    Freeze playerFreeze;
     Animator animator;
 
     // Based on what button is pressed
@@ -60,6 +58,7 @@ public class PlayerController : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
+        playerFreeze = GetComponent<Freeze>();
         currentState = PlayerState.Idle;
         canAttack = true;
         isAttacking = false;
@@ -91,11 +90,12 @@ public class PlayerController : MonoBehaviour
             StartCoroutine(PlayerAttack());
         }
     }
+
+
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.gameObject.CompareTag("Ball"))
         {
-
             //Debug.Log("Hit Ball");
         }
     }
@@ -118,79 +118,45 @@ public class PlayerController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-       
-       // Debug.Log("Current State: " + currentState);
+        // Test Animator
+          animator.SetInteger("PlayerState", (int)currentState);
+        //Debug.Log("Move Input x: " + moveInput.x + ", y: " + moveInput.y);
     }
     void CharacterAnimation()
     {
-        if (!isGrounded)
+        if (!isAttacking)
         {
-            animator.SetBool("isRunning", false);
-            if(rb.linearVelocity.y <= 0)
+            if (!isGrounded)
             {
-                currentState = PlayerState.Falling;
-                animator.SetBool("isFalling", true);
-                animator.SetBool("isJumping", false);
+                //animator.SetBool("isRunning", false);
+                if (rb.linearVelocity.y <= 0)
+                {
+                    currentState = PlayerState.Falling;
+                }
+                else
+                {
+                    currentState = PlayerState.Jumping;
+                }
             }
-            else
+            else if (isGrounded && rb.linearVelocity.x == 0)
             {
-                currentState = PlayerState.Jumping;
-                animator.SetBool("isJumping", true);
+                currentState = PlayerState.Idle;
+            }
+            else if (isGrounded && rb.linearVelocity.x != 0 && moveInput.x != 0)
+            {
+                currentState = PlayerState.Running;
+            }
+            else if (isGrounded && rb.linearVelocity.x != 0 && moveInput.x == 0)
+            {
+                currentState = PlayerState.Sliding;
             }
         }
-        switch (currentState)
+        else
         {
-
-            case PlayerState.Idle:
-                if (moveInput.x != 0 && isGrounded)
-                {
-                    currentState = PlayerState.Running;
-                    animator.SetBool("isRunning", true);
-                }
-                break;
-            case PlayerState.Running:
-                if (moveInput.x == 0 && isGrounded)
-                {
-                    currentState = PlayerState.Sliding;
-                    animator.SetBool("isRunning", false);
-                    animator.SetBool("isSliding", true);
-                }
-                break;
-            case PlayerState.Sliding:
-
-                if (moveInput.x != 0 && isGrounded)
-                {
-                    currentState = PlayerState.Running;
-                    animator.SetBool("isRunning", true);
-                    animator.SetBool("isSliding", false);
-                }
-                else if (isGrounded && rb.linearVelocity.x == 0)
-                {
-                    currentState = PlayerState.Idle;
-                    animator.SetBool("isSliding", false);
-                }
-                break;
-            case PlayerState.Falling:
-                if (isGrounded)
-                {
-                    if (rb.linearVelocityX == 0)
-                    {
-                        animator.SetBool("isRunning", false);
-                        currentState = PlayerState.Idle;
-                    }
-                    else
-                    {
-                        animator.SetBool("isRunning", true);
-                        currentState = PlayerState.Running;
-                    }
-                    animator.SetBool("isFalling", false);
-                }
-                break;
-            case PlayerState.Hitting:
-               
-                break;
+            currentState = PlayerState.Hitting;
         }
-        
+
+
         if (moveInput.x > 0)
         {
             transform.rotation = Quaternion.Euler(0, 0, 0);
@@ -206,7 +172,7 @@ public class PlayerController : MonoBehaviour
     private void FixedUpdate()
     {
         float verticalVelocity = rb.linearVelocity.y;
-        animator.SetFloat("velY", verticalVelocity);
+        //animator.SetFloat("velY", verticalVelocity);
         float targetHorizontalVelocity = moveInput.x * maxSpeed;
         // rate of change of velocity based on whether the player is accelerating or decelerating
         float rate = Mathf.Abs(targetHorizontalVelocity) > 0.01f ? accVelocity : decVelocity;
@@ -227,6 +193,7 @@ public class PlayerController : MonoBehaviour
         {
             ballDirection.x = -1f;
         }
+
         if(moveInput.y > 0)
         {
             ballDirection.y = 1f;
@@ -244,18 +211,23 @@ public class PlayerController : MonoBehaviour
     {
         return ballDirection;
     }
+    public bool GetIsAttacking()
+    {
+        return isAttacking;
+    }
     IEnumerator PlayerAttack()
     {
-        currentState = PlayerState.Hitting;
         canAttack = false;
         isAttacking = true;
         attackHitbox.gameObject.SetActive(true);
-        animator.Play("KnuckleAttack");
         yield return attackLength;
-        animator.Play("KnuckleIdle");
-        attackHitbox.gameObject.SetActive(false);
-        currentState = PlayerState.Idle;
+
         isAttacking = false;
+        if(attackHitbox.ballHit)
+        {
+            attackHitbox.ballHit = false;
+        }
+        attackHitbox.gameObject.SetActive(false);
         yield return attackCooldown;
         canAttack = true;
 

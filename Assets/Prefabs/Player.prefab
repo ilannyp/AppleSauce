@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 1454863092510913119}
   - component: {fileID: 8987684070880597057}
   - component: {fileID: 4599676370702154342}
+  - component: {fileID: 4816146514662338806}
   m_Layer: 3
   m_Name: Player
   m_TagString: Player
@@ -51,9 +52,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   currentState: 0
-  groundObj: {fileID: 0}
   playerHitbox: {fileID: 4599676370702154342}
-  attackHitbox: {fileID: 3198787260739703008}
+  attackHitbox: {fileID: 5118371024175557964}
   maxSpeed: 10
   accVelocity: 50
   decVelocity: 25
@@ -126,7 +126,7 @@ Animator:
   m_GameObject: {fileID: 521802112702506761}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 794401fad0f874b498dde33e22a983ab, type: 2}
+  m_Controller: {fileID: 9100000, guid: 26fd751c00e8cba43b2c1f70b28ae4e1, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -244,6 +244,21 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.22924054, y: 0.35762042}
   m_EdgeRadius: 0
+--- !u!114 &4816146514662338806
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 521802112702506761}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2681d110742b4fa4caf1dac505639de4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Freeze
+  animator: {fileID: 1454863092510913119}
+  pauseAnimation: 0
+  isFrozen: 0
 --- !u!1 &6106516266372437690
 GameObject:
   m_ObjectHideFlags: 0
@@ -335,3 +350,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a8a9a59d00058c7468e14d4bb582035c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  ballHit: 0
