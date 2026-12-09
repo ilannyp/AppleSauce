@@ -5,6 +5,7 @@ public class PlayerAttackHitbox : MonoBehaviour
     PlayerController playerController;
     [SerializeField] PlayerIdentity playerIdentity;
     BallMovement ballMovement;
+    HitEffects hitEffects;
     public bool ballHit;
     public float freezeDuration = 0;
     Freeze freeze;
@@ -13,6 +14,7 @@ public class PlayerAttackHitbox : MonoBehaviour
         playerController = GetComponentInParent<PlayerController>();
         ballMovement = FindAnyObjectByType<BallMovement>();
         freeze = playerController.GetComponent<Freeze>();
+        hitEffects = GetComponent<HitEffects>();
         ballHit = false;
     }
     private void OnTriggerEnter2D(Collider2D collision)
@@ -29,7 +31,8 @@ public class PlayerAttackHitbox : MonoBehaviour
             SetFreezeDuration();
             freeze.FreezeObjects(freezeDuration);
             ballMovement.GetComponent<Freeze>().FreezeObjects(freezeDuration);
-            Debug.Log("Hitbox Triggered");
+            hitEffects.PlayHit(ballMovement.ballDirection, freezeDuration);
+            //Debug.Log("Hitbox Triggered");
         }
     }
 

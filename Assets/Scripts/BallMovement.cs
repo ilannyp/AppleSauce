@@ -67,7 +67,7 @@ public class BallMovement : MonoBehaviour
         if (collision.gameObject.CompareTag("PlayerAttack"))
         {
             //ballDirection = Vector2.Normalize(transform.position - collision.gameObject.transform.position);
-            ballSpeed += 6;
+            ballSpeed += 3;
             ballSpeed = Mathf.Clamp(ballSpeed, baseBallSpeed, maxBallSpeed);
         }
     }
