@@ -12,6 +12,7 @@ public class SubMenuManager : MonoBehaviour
         Settings_SMS,
         Controls_SMS,
         Clear_SMS,
+        GameEnd_SMS,
     }
     [SerializeField] SubMenuStates submenuState;
     [SerializeField]

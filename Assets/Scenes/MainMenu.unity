@@ -991,6 +991,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d3f07d29acaebde4d8d90b7be8ee2aff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenu
+  subMenuManager: {fileID: 1929526244}
 --- !u!1 &1263775681
 GameObject:
   m_ObjectHideFlags: 0
@@ -1566,6 +1567,17 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1836899189}
   m_CullTransparentMesh: 1
+--- !u!114 &1929526244 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5272453831230344904, guid: 563b5adaa8f5b394fbd56f3d6878daa7, type: 3}
+  m_PrefabInstance: {fileID: 1693497972}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b068e886e5b0814293fccc6d6743578, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!1 &2048669768
 GameObject:
   m_ObjectHideFlags: 0
