@@ -4,7 +4,7 @@ using UnityEngine;
 public class Freeze : MonoBehaviour
 {
     public Animator animator;
-    public bool pauseAnimation;
+    public bool pauseAnimation = true;
 
     Rigidbody2D rb;
     int activeFreezes = 0;
@@ -15,12 +15,12 @@ public class Freeze : MonoBehaviour
 
     public bool isFrozen;
     
-    float maxFreezeDuration = 6f;
+    float maxFreezeDuration = 3f;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         isFrozen = false;
-        pauseAnimation = false;
+      
         rb = GetComponent<Rigidbody2D>();
     }
     public void FreezeObjects(float duration)

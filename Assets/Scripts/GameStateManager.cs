@@ -20,13 +20,12 @@ public class GameStateManager : Singleton<GameStateManager>
         Tie,
         Ongoing
     }
-    [SerializeField]
-    List<string> sceneNameList = new List<string>(4);
-    GameState gameState;
+    [SerializeField] List<string> sceneNameList = new List<string>(4);
+    [SerializeField] GameState gameState;
     [SerializeField] CanvasGroup fadeScreen;   // drag the FadeScreen object here
     [SerializeField] float fadeDuration = 0.5f;
 
-    MatchStatus matchStatus;
+    [SerializeField] MatchStatus matchStatus;
 
     protected override void Awake()
     {
@@ -45,6 +44,7 @@ public class GameStateManager : Singleton<GameStateManager>
         }
         else if (SceneManager.GetActiveScene().name == sceneNameList[3])
         {
+            MatchStart();
             gameState = GameState.Game_GS;
         }
 

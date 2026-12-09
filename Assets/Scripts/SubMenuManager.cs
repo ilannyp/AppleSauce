@@ -51,7 +51,7 @@ public class SubMenuManager : MonoBehaviour
                     resultText.text = "Player 2 Wins";
                     break;
                 case GameStateManager.MatchStatus.Tie:
-                    resultText.text = "Tie";
+                    resultText.text = "Its a Tie";
                     break;
                 default:
                     resultText.text = string.Empty; 
