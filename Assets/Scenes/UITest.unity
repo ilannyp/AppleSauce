@@ -1064,7 +1064,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2340626471853154369, guid: ef8298a15ca8bc64fa2658d21af6f04e, type: 3}
       propertyPath: m_Name
-      value: GameStateManager
+      value: GameManager
       objectReference: {fileID: 0}
     - target: {fileID: 2922396204286468591, guid: ef8298a15ca8bc64fa2658d21af6f04e, type: 3}
       propertyPath: m_Pivot.x
