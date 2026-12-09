@@ -22,11 +22,11 @@ public class PlayerGetHitByBall : MonoBehaviour
 
         if (lastHitter == owner)
         {
-            Debug.Log("Last hit same player");
+            //Debug.Log("Last hit same player");
             return;
         }
 
-        Debug.Log("Last hit different player");
+        Debug.Log($"Player {lastHitter.PlayerNumber} Damages Player {owner.PlayerNumber}");
 
         //TODO: DAMAGE PLAYER HERE
         

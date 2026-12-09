@@ -120,7 +120,7 @@ MonoBehaviour:
   - SplashScreen
   - TransitionScreen
   - MainMenu
-  - UITest
+  - GameScene
   fadeScreen: {fileID: 5799021399198124794}
   fadeDuration: 0.5
 --- !u!1 &5233327624070732815
