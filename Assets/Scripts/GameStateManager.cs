@@ -47,6 +47,7 @@ public class GameStateManager : Singleton<GameStateManager>
         {
             gameState = GameState.Game_GS;
         }
+
     }
 
     #region Match
