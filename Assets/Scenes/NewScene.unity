@@ -1176,6 +1176,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PlayerTest
       objectReference: {fileID: 0}
+    - target: {fileID: 5118371024175557964, guid: 4fb25cbd6255c8245ab8fe69f409b9dc, type: 3}
+      propertyPath: freezeDuration
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6902345339444880860, guid: 4fb25cbd6255c8245ab8fe69f409b9dc, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

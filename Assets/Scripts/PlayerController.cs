@@ -85,6 +85,7 @@ public class PlayerController : MonoBehaviour
     public void OnAttack(InputValue value)
     {
         Debug.Log("OnAttack");
+
         if (value.isPressed && canAttack)
         {
             StartCoroutine(PlayerAttack());
@@ -119,7 +120,7 @@ public class PlayerController : MonoBehaviour
     void Update()
     {
         // Test Animator
-          animator.SetInteger("PlayerState", (int)currentState);
+         
         //Debug.Log("Move Input x: " + moveInput.x + ", y: " + moveInput.y);
     }
     void CharacterAnimation()
@@ -171,6 +172,13 @@ public class PlayerController : MonoBehaviour
     }
     private void FixedUpdate()
     {
+        if(playerFreeze.isFrozen)
+        {
+            // while frozen, hard set the player state to hitting and play the attack animation
+            animator.SetInteger("PlayerState", (int)PlayerState.Hitting);
+            return;
+        }
+        animator.SetInteger("PlayerState", (int)currentState);
         float verticalVelocity = rb.linearVelocity.y;
         //animator.SetFloat("velY", verticalVelocity);
         float targetHorizontalVelocity = moveInput.x * maxSpeed;
@@ -221,7 +229,7 @@ public class PlayerController : MonoBehaviour
         isAttacking = true;
         attackHitbox.gameObject.SetActive(true);
         yield return attackLength;
-
+        
         isAttacking = false;
         if(attackHitbox.ballHit)
         {
@@ -240,6 +248,7 @@ public class PlayerController : MonoBehaviour
 
     public void OnNewAttack(InputValue inputValue)
     {
+
         if (inputValue.isPressed && canAttack)
         {
             StartCoroutine(PlayerAttack());

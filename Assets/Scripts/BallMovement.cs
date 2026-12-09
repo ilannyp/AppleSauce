@@ -8,7 +8,7 @@ public class BallMovement : MonoBehaviour
     Rigidbody2D rb;
     Freeze freeze;
     [SerializeField] public Vector2 ballDirection;
-    [SerializeField] float ballSpeed;
+    [SerializeField] public float ballSpeed;
     [SerializeField] float baseBallSpeed, maxBallSpeed;
 
     private void Awake()
@@ -29,7 +29,6 @@ public class BallMovement : MonoBehaviour
 
     void FixedUpdate()
     {
-        
         rb.linearVelocity = ballDirection * ballSpeed;
     }
     private void OnCollisionEnter2D(Collision2D collision)
@@ -57,7 +56,6 @@ public class BallMovement : MonoBehaviour
             //ballDirection = Vector2.Normalize(transform.position - collision.gameObject.transform.position);
             ballSpeed += 6;
             ballSpeed = Mathf.Clamp(ballSpeed, baseBallSpeed, maxBallSpeed);
-            freeze.FreezeObjects(1f);
         }
     }
 
@@ -66,4 +64,5 @@ public class BallMovement : MonoBehaviour
     {
         whoLastHit = who;   
     }
+
 }

@@ -6,12 +6,13 @@ public class PlayerAttackHitbox : MonoBehaviour
     [SerializeField] PlayerIdentity playerIdentity;
     BallMovement ballMovement;
     public bool ballHit;
+    public float freezeDuration = 0;
     Freeze freeze;
     private void Start()
     {
         playerController = GetComponentInParent<PlayerController>();
         ballMovement = FindAnyObjectByType<BallMovement>();
-        freeze = GetComponentInParent<Freeze>();
+        freeze = playerController.GetComponent<Freeze>();
         ballHit = false;
     }
     private void OnTriggerEnter2D(Collider2D collision)
@@ -20,14 +21,39 @@ public class PlayerAttackHitbox : MonoBehaviour
         {
             BallController ball = collision.GetComponent<BallController>();
             if (ball == null) return;
-
             ball.RegisterHit(playerIdentity);
             ballHit = true;
             playerController.SetBallDirection();
-            ballMovement.ballDirection = playerController.GetBallDirection();  
-            freeze.FreezeObjects(1f);
-            //Debug.Log("Hitbox Triggered");
+            ballMovement.ballDirection = playerController.GetBallDirection();
+
+            SetFreezeDuration();
+            freeze.FreezeObjects(freezeDuration);
+            ballMovement.GetComponent<Freeze>().FreezeObjects(freezeDuration);
+            Debug.Log("Hitbox Triggered");
         }
+    }
+
+    void SetFreezeDuration()
+    {
+        // Temp... Instead of hardcoded values change to based on velocity....
+        float currentVel = ballMovement.ballSpeed;
+        if(currentVel >= 90)
+        {
+            freezeDuration = 3.0f;
+        }
+        else if(currentVel > 60)
+        {
+            freezeDuration = 2.0f;
+        }
+        else if(currentVel > 30)
+        {
+            freezeDuration = 1.0f;
+        }
+        else if(currentVel > 15)
+        {
+            freezeDuration = 0.3f;
+        }
+        
     }
 
 }
