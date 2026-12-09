@@ -81,7 +81,17 @@ public class InGameSceneManager : MonoBehaviour
     {
         Debug.Log("Player eliminated!");
 
+        if (eliminatedPlayer.GetComponent<PlayerIdentity>().PlayerNumber == 2)
+        {
+            //player 1 won
+            GameStateManager.Instance.MatchEnd(GameStateManager.MatchStatus.Player1Win);
+        }
+        else
+        {
+            //player 2 won
+            GameStateManager.Instance.MatchEnd(GameStateManager.MatchStatus.Player2Win);
 
+        }
         //determine winner
         //update game state
         //show win screen

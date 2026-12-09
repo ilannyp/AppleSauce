@@ -15,7 +15,7 @@ public class GameStateManager : Singleton<GameStateManager>
 
     public enum MatchStatus
     {
-        Player1Win = 0,
+        Player1Win = 0, 
         Player2Win = 1,
         Tie,
         Ongoing
@@ -59,7 +59,6 @@ public class GameStateManager : Singleton<GameStateManager>
     {
         matchStatus = MatchStatus.Ongoing;
     }
-
     public void MatchEnd(MatchStatus newMatchStatus) //only called when there is a win lose or tie
     {
         matchStatus = newMatchStatus;
