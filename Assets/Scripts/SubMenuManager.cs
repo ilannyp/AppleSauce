@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
+using TMPro;
 
 public class SubMenuManager : MonoBehaviour
 {
@@ -12,12 +14,12 @@ public class SubMenuManager : MonoBehaviour
         Settings_SMS,
         Controls_SMS,
         Clear_SMS,
+        GameEnd_SMS,
     }
     [SerializeField] SubMenuStates submenuState;
-    [SerializeField]
-    List<GameObject> submenu = new List<GameObject>(3);
-    [SerializeField]
-    GameObject backgroundBuffer;
+    [SerializeField] List<GameObject> submenu = new List<GameObject>(4);
+    [SerializeField] GameObject backgroundBuffer;
+    [SerializeField] TMP_Text resultText;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -33,10 +35,30 @@ public class SubMenuManager : MonoBehaviour
             submenu[state].SetActive(true);
             backgroundBuffer.SetActive(true);
         }
-        else
+        else if ((SubMenuStates)state == SubMenuStates.Clear_SMS)
         {
             submenu[(int)submenuState].SetActive(false);
             backgroundBuffer.SetActive(false);
+        }
+        else
+        {
+            switch (GameStateManager.Instance.GetMatchStatus())
+            {
+                case GameStateManager.MatchStatus.Player1Win:
+                    resultText.text =  "Player 1 Wins";
+                    break;
+                case GameStateManager.MatchStatus.Player2Win:
+                    resultText.text = "Player 2 Wins";
+                    break;
+                case GameStateManager.MatchStatus.Tie:
+                    resultText.text = "Tie";
+                    break;
+                default:
+                    resultText.text = string.Empty; 
+                    break;
+            }
+            submenu[state].SetActive(true);
+            backgroundBuffer.SetActive(true);
         }
         submenuState = (SubMenuStates)state;
     }
@@ -47,7 +69,7 @@ public class SubMenuManager : MonoBehaviour
     }
     public void OnOpenPauseMenu(InputValue value)
     {
-        if (value.isPressed)
+        if (value.isPressed && submenuState != SubMenuStates.GameEnd_SMS)
         {
             if (GameStateManager.Instance && GameStateManager.Instance.GetGameState() == GameStateManager.GameState.Game_GS)
             {
