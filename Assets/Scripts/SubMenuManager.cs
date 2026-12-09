@@ -6,7 +6,7 @@ using UnityEngine.InputSystem;
 
 public class SubMenuManager : MonoBehaviour
 {
-    enum SubMenuStates
+    public enum SubMenuStates
     {
         PauseMenu_SMS = 0,
         Settings_SMS,
@@ -49,11 +49,18 @@ public class SubMenuManager : MonoBehaviour
     {
         if (value.isPressed)
         {
-            if(submenuState == SubMenuStates.Clear_SMS)
+            if (GameStateManager.Instance && GameStateManager.Instance.GetGameState() == GameStateManager.GameState.Game_GS)
             {
-                SetSubMenuState((int)SubMenuStates.PauseMenu_SMS);
+                if (submenuState == SubMenuStates.Clear_SMS)
+                {
+                    SetSubMenuState((int)SubMenuStates.PauseMenu_SMS);
+                }
+                else
+                {
+                    SetSubMenuState((int)SubMenuStates.Clear_SMS);
+                }
             }
-            else
+            else if (GameStateManager.Instance && GameStateManager.Instance.GetGameState() == GameStateManager.GameState.MainMenu_GS)
             {
                 SetSubMenuState((int)SubMenuStates.Clear_SMS);
             }

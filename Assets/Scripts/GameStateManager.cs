@@ -41,6 +41,10 @@ public class GameStateManager : Singleton<GameStateManager>
         }
     }
 
+    public GameState GetGameState()
+    {
+        return gameState;
+    }
     public void SetGameState(int newState)
     {
         gameState = (GameState)newState;
