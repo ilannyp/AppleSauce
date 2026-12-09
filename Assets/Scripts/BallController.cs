@@ -3,6 +3,11 @@ using UnityEngine;
 public class BallController : MonoBehaviour
 {
     private PlayerIdentity lastHitter;
+    public void Reset()
+    {
+        lastHitter = null;
+    }
+
 
     public void RegisterHit(PlayerIdentity player)
     {
@@ -18,7 +23,7 @@ public class BallController : MonoBehaviour
     {
         if (lastHitter == null)
         {
-            Debug.Log("Game just started, no one hit the ball yet");
+            Debug.Log("Ball Got reseted");
             return null;
         }
 

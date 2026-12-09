@@ -5,6 +5,7 @@ public class PlayerInputManager : MonoBehaviour
 {
     [SerializeField] private GameObject playerPrefab;
     [SerializeField] private Transform[] spawnPoints;
+    [SerializeField] private InGameSceneManager inGameSceneManager;
 
     private bool wasdJoined = false;
     private bool arrowsJoined = false;
@@ -20,6 +21,9 @@ public class PlayerInputManager : MonoBehaviour
             player.GetComponent<PlayerIdentity>().Initialize(1);
             player.gameObject.name = "Player 1";
 
+            inGameSceneManager.RegisterPlayer(player.GetComponent<PlayerHealth>());
+
+
             if (spawnPoints.Length > 0)
             {
                 player.transform.position = spawnPoints[0].position;
@@ -33,6 +37,9 @@ public class PlayerInputManager : MonoBehaviour
             var player = PlayerInput.Instantiate(playerPrefab, controlScheme: "Arrows", pairWithDevice: Keyboard.current);
             player.GetComponent<PlayerIdentity>().Initialize(2);
             player.gameObject.name = "Player 2";
+
+            inGameSceneManager.RegisterPlayer(player.GetComponent<PlayerHealth>());
+
             if (spawnPoints.Length > 1)
             {
                 player.transform.position = spawnPoints[1].position;

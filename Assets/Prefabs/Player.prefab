@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 6902345339444880860}
   - component: {fileID: 8356711752915658313}
   - component: {fileID: -4546124993830269376}
+  - component: {fileID: 6803209921236480387}
   - component: {fileID: 5615776223235875676}
   - component: {fileID: 1712852526063048211}
   - component: {fileID: 1454863092510913119}
@@ -33,7 +34,7 @@ Transform:
   m_GameObject: {fileID: 521802112702506761}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0.006, y: 0.006, z: 0}
   m_LocalScale: {x: 3, y: 3, z: 3}
   m_ConstrainProportionsScale: 1
   m_Children:
@@ -73,6 +74,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6dc33d7daa7bc0042af52d45b253f4f2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerIdentity
+--- !u!114 &6803209921236480387
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 521802112702506761}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9519cad6c85236d4987d087457c859e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
+  startingStocks: 3
+  hitsPerStock: 3
+  spriteRenderer: {fileID: 8987684070880597057}
+  boxCollider2DForPlayer: {fileID: 4599676370702154342}
+  AttackHitBox: {fileID: 6106516266372437690}
+  PlayerHitBox: {fileID: 1330058903114734441}
+  rigidBody2D: {fileID: 1712852526063048211}
 --- !u!114 &5615776223235875676
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -398,6 +418,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   playerIdentity: {fileID: -4546124993830269376}
   ballHit: 0
+  freezeDuration: 0
 --- !u!1 &7312438442395282307
 GameObject:
   m_ObjectHideFlags: 0
@@ -481,3 +502,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerGetHitByBall
   owner: {fileID: -4546124993830269376}
+  playerHealth: {fileID: 6803209921236480387}

@@ -129,7 +129,7 @@ GameObject:
   m_Component:
   - component: {fileID: 324873929}
   m_Layer: 0
-  m_Name: SpawnPoint 1
+  m_Name: Player 1 SpawnPoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -548,6 +548,7 @@ MonoBehaviour:
   spawnPoints:
   - {fileID: 324873929}
   - {fileID: 886739377}
+  inGameSceneManager: {fileID: 854567921}
 --- !u!1 &728235544
 GameObject:
   m_ObjectHideFlags: 0
@@ -793,6 +794,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2d0de0a8f6e7085469b06645ae80dac5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InGameSceneManager
+  ballPrefab: {fileID: 4191152308243876132, guid: be639b6208307ce4d824287f4388df81, type: 3}
+  ballSpawnLocation: {fileID: 1746877468}
+  player1SpawnLocation: {fileID: 324873929}
+  player2SpawnLocation: {fileID: 886739377}
 --- !u!1 &886739376
 GameObject:
   m_ObjectHideFlags: 0
@@ -803,7 +808,7 @@ GameObject:
   m_Component:
   - component: {fileID: 886739377}
   m_Layer: 0
-  m_Name: SpawnPoint 2
+  m_Name: Player 2 SpawnPoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -903,63 +908,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &1178476037
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 4191152308243876132, guid: be639b6208307ce4d824287f4388df81, type: 3}
-      propertyPath: m_Name
-      value: Ball
-      objectReference: {fileID: 0}
-    - target: {fileID: 7504979518099541162, guid: be639b6208307ce4d824287f4388df81, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -0.2902633
-      objectReference: {fileID: 0}
-    - target: {fileID: 7504979518099541162, guid: be639b6208307ce4d824287f4388df81, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.2123118
-      objectReference: {fileID: 0}
-    - target: {fileID: 7504979518099541162, guid: be639b6208307ce4d824287f4388df81, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7504979518099541162, guid: be639b6208307ce4d824287f4388df81, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7504979518099541162, guid: be639b6208307ce4d824287f4388df81, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7504979518099541162, guid: be639b6208307ce4d824287f4388df81, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7504979518099541162, guid: be639b6208307ce4d824287f4388df81, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7504979518099541162, guid: be639b6208307ce4d824287f4388df81, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7504979518099541162, guid: be639b6208307ce4d824287f4388df81, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7504979518099541162, guid: be639b6208307ce4d824287f4388df81, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: be639b6208307ce4d824287f4388df81, type: 3}
 --- !u!1 &1485743789
 GameObject:
   m_ObjectHideFlags: 0
@@ -1294,6 +1242,37 @@ Transform:
   m_Children: []
   m_Father: {fileID: 817612644}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1746877467
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1746877468}
+  m_Layer: 0
+  m_Name: Ball SpawnPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1746877468
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1746877467}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1868943586
 GameObject:
   m_ObjectHideFlags: 0
@@ -1433,5 +1412,5 @@ SceneRoots:
   - {fileID: 538498433}
   - {fileID: 324873929}
   - {fileID: 886739377}
-  - {fileID: 1178476037}
+  - {fileID: 1746877468}
   - {fileID: 854567920}

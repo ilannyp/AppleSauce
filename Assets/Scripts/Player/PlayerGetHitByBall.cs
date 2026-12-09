@@ -3,7 +3,7 @@ using UnityEngine;
 public class PlayerGetHitByBall : MonoBehaviour
 {
     [SerializeField] private PlayerIdentity owner;
-
+    [SerializeField] private PlayerHealth playerHealth;
     
     private void OnTriggerEnter2D(Collider2D other)
     {
@@ -26,10 +26,9 @@ public class PlayerGetHitByBall : MonoBehaviour
             return;
         }
 
-        Debug.Log($"Player {lastHitter.PlayerNumber} Damages Player {owner.PlayerNumber}");
+        //Debug.Log($"Player {lastHitter.PlayerNumber} Damages Player {owner.PlayerNumber}");
 
-        //TODO: DAMAGE PLAYER HERE
-        
+        playerHealth.TakeHit();
 
 
 

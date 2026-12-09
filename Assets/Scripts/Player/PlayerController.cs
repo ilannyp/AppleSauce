@@ -243,11 +243,13 @@ public class PlayerController : MonoBehaviour
 
     public void OnNewMove(InputValue inputValue)
     {
+        if (playerHitbox.enabled == false) return;
         moveInput = inputValue.Get<Vector2>();
     }
 
     public void OnNewAttack(InputValue inputValue)
     {
+        if (playerHitbox.enabled == false) return;
 
         if (inputValue.isPressed && canAttack)
         {

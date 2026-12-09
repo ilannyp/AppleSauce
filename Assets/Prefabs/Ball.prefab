@@ -115,6 +115,7 @@ MonoBehaviour:
   ballSpeed: 0
   baseBallSpeed: 0
   maxBallSpeed: 0
+  ballController: {fileID: 5976699833446536878}
 --- !u!114 &5976699833446536878
 MonoBehaviour:
   m_ObjectHideFlags: 0

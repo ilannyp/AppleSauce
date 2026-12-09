@@ -10,6 +10,19 @@ public class BallMovement : MonoBehaviour
     [SerializeField] public Vector2 ballDirection;
     [SerializeField] public float ballSpeed;
     [SerializeField] float baseBallSpeed, maxBallSpeed;
+    [SerializeField] BallController ballController;
+
+    public void Reset()
+    {
+        isHit = false;
+        roundStarted = false;
+        ballDirection = new Vector2(0f, -1f);
+        baseBallSpeed = 2;
+        maxBallSpeed = 90;
+        ballSpeed = baseBallSpeed;
+        ballController.Reset();
+    }
+      
 
     private void Awake()
     {
