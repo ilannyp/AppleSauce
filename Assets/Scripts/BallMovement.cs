@@ -6,8 +6,9 @@ public class BallMovement : MonoBehaviour
     bool isHit;
     bool whoLastHit;
     Rigidbody2D rb;
+    Freeze freeze;
     [SerializeField] public Vector2 ballDirection;
-    [SerializeField] float ballSpeed;
+    [SerializeField] public float ballSpeed;
     [SerializeField] float baseBallSpeed, maxBallSpeed;
 
     private void Awake()
@@ -21,18 +22,18 @@ public class BallMovement : MonoBehaviour
     {
         ballDirection = new Vector2(0f, -1f);
         baseBallSpeed = 2;
-        maxBallSpeed = 100;
+        maxBallSpeed = 90;
         ballSpeed = baseBallSpeed;
+        freeze = GetComponent<Freeze>();
     }
 
     void FixedUpdate()
     {
-        
         rb.linearVelocity = ballDirection * ballSpeed;
     }
     private void OnCollisionEnter2D(Collision2D collision)
     {
-         if(collision.gameObject.CompareTag("Ground") || collision.gameObject.CompareTag("Wall"))
+        if (collision.gameObject.CompareTag("Ground") || collision.gameObject.CompareTag("Wall"))
         {
             // Average the contact normals (handles corner hits more gracefully)
             Vector2 normal = Vector2.zero;
@@ -57,8 +58,11 @@ public class BallMovement : MonoBehaviour
             ballSpeed = Mathf.Clamp(ballSpeed, baseBallSpeed, maxBallSpeed);
         }
     }
+
+
     public void SetWhoLastHit(bool who)
     {
         whoLastHit = who;   
     }
+
 }
