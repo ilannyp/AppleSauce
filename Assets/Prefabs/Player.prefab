@@ -86,8 +86,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9519cad6c85236d4987d087457c859e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
-  startingStocks: 1
-  hitsPerStock: 1
+  startingStocks: 3
+  hitsPerStock: 3
   spriteRenderer: {fileID: 8987684070880597057}
   boxCollider2DForPlayer: {fileID: 4599676370702154342}
   AttackHitBox: {fileID: 6106516266372437690}
