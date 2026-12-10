@@ -29,10 +29,14 @@ public class PlayerAttackHitbox : MonoBehaviour
             ballMovement.ballDirection = playerController.GetBallDirection();
 
             SetFreezeDuration();
+            // Freeze Player
             freeze.FreezeObjects(freezeDuration);
+
+            // Ball freeze, camera shake and animations
+            ballMovement.SetStateNames(playerController.gameObject.GetComponent<Animator>());
             ballMovement.GetComponent<Freeze>().FreezeObjects(freezeDuration);
             hitEffects.PlayHit(ballMovement.ballDirection, freezeDuration);
-            //Debug.Log("Hitbox Triggered");
+            ballMovement.PlayBallAnimations(ballMovement.ballSpeed);
         }
     }
 

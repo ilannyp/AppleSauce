@@ -45,6 +45,7 @@ public class PlayerController : MonoBehaviour
     bool isFacingRight;
 
 
+
     Freeze playerFreeze;
     Animator animator;
 
@@ -268,5 +269,14 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    public int whichCharacter()
+    {
+        if (animator.name == "KnuckleAnimator")
+        {
+            return 1;
+        }
+        else
+            return 2;
+    }
 }
 

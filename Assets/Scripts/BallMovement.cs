@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class BallMovement : MonoBehaviour
@@ -6,11 +7,14 @@ public class BallMovement : MonoBehaviour
     bool isHit;
     bool whoLastHit;
     Rigidbody2D rb;
-    Freeze freeze;
     [SerializeField] public Vector2 ballDirection;
     [SerializeField] public float ballSpeed;
     [SerializeField] float baseBallSpeed, maxBallSpeed;
     [SerializeField] BallController ballController;
+    [SerializeField] Animator baseBallAnimator;
+    [SerializeField] Animator secondaryBallAnimator;
+
+    string charString = "";
 
     public void Reset()
     {
@@ -37,7 +41,6 @@ public class BallMovement : MonoBehaviour
         baseBallSpeed = 2;
         maxBallSpeed = 90;
         ballSpeed = baseBallSpeed;
-        freeze = GetComponent<Freeze>();
     }
 
     void FixedUpdate()
@@ -66,7 +69,6 @@ public class BallMovement : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("PlayerAttack"))
         {
-            //ballDirection = Vector2.Normalize(transform.position - collision.gameObject.transform.position);
             ballSpeed += 3;
             ballSpeed = Mathf.Clamp(ballSpeed, baseBallSpeed, maxBallSpeed);
         }
@@ -78,4 +80,34 @@ public class BallMovement : MonoBehaviour
         whoLastHit = who;   
     }
 
+    public void PlayBallAnimations(float bs)
+    {
+        if(bs < maxBallSpeed*0.2f)
+        {
+            baseBallAnimator.Play("BallHit1", 0, 0.0f);
+            secondaryBallAnimator.Play(charString+"1", 0, 0.0f);
+        }
+        else if(bs < maxBallSpeed * 0.6f)
+        {
+            baseBallAnimator.Play("BallHit1", 0, 0.0f);
+            secondaryBallAnimator.Play(charString+"2", 0, 0.0f);
+        }
+        else 
+        {
+            baseBallAnimator.Play("BallHit2", 0, 0.0f);
+            secondaryBallAnimator.Play(charString + "3", 0, 0.0f);
+        }
+    }
+
+    // called in PlayerAttackHitbox to set
+    public string SetStateNames(Animator a)
+    {
+        if (a.runtimeAnimatorController.name == "KnuckleAnimator")
+        {
+            charString = "BlueHitBall";
+        }
+        else
+            charString = "RedHitBall";
+        return charString;
+    }
 }
