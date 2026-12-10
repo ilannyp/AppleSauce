@@ -7,6 +7,7 @@ public class PlayerInputManager : MonoBehaviour
     [SerializeField] private Transform[] spawnPoints;
     [SerializeField] private InGameSceneManager inGameSceneManager;
 
+
     private bool wasdJoined = false;
     private bool arrowsJoined = false;
     //private bool gamepadJoined = false;
@@ -21,7 +22,7 @@ public class PlayerInputManager : MonoBehaviour
             player.GetComponent<PlayerIdentity>().Initialize(1);
             player.gameObject.name = "Player 1";
 
-            inGameSceneManager.RegisterPlayer(player.GetComponent<PlayerHealth>());
+            inGameSceneManager.RegisterPlayer(player.GetComponent<PlayerHealth>(), 1);
 
 
             if (spawnPoints.Length > 0)
@@ -38,7 +39,7 @@ public class PlayerInputManager : MonoBehaviour
             player.GetComponent<PlayerIdentity>().Initialize(2);
             player.gameObject.name = "Player 2";
 
-            inGameSceneManager.RegisterPlayer(player.GetComponent<PlayerHealth>());
+            inGameSceneManager.RegisterPlayer(player.GetComponent<PlayerHealth>(), 2);
 
             if (spawnPoints.Length > 1)
             {

@@ -14,6 +14,8 @@ public class InGameSceneManager : MonoBehaviour
     [SerializeField] float playerRespawnTimer = 2f;
 
     private GameObject spawnedBall;
+    [SerializeField] private PlayerHealthStockUI player1HealthStockUI;
+    [SerializeField] private PlayerHealthStockUI player2HealthStockUI;
     private void OnEnable()
     {
         SceneManager.sceneLoaded += OnSceneLoaded;
@@ -26,12 +28,13 @@ public class InGameSceneManager : MonoBehaviour
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        Debug.Log("Main Game Scene Loaded: " + scene.name);
+        //Debug.Log("Main Game Scene Loaded: " + scene.name);
 
         GameStateManager.Instance.MatchStart();
 
         SpawnBall();
-
+        player1HealthStockUI.Reset();
+        player2HealthStockUI.Reset();
 
     }
 
@@ -44,11 +47,20 @@ public class InGameSceneManager : MonoBehaviour
 
     }
 
-    public void RegisterPlayer(PlayerHealth player)
+    public void RegisterPlayer(PlayerHealth player, int playerNumber)
     {
         player.OnEliminated += HandlePlayerEliminated;
         player.OnHit += HandlePlayerOnHit;
         player.OnLostStock += HandlePlayerLostStock;
+
+        if (playerNumber == 1)
+        {
+            player1HealthStockUI.RegisterPlayer(player);
+        }
+        else
+        {
+            player2HealthStockUI.RegisterPlayer(player);
+        }
     }
 
 
@@ -63,7 +75,7 @@ public class InGameSceneManager : MonoBehaviour
     private void HandlePlayerLostStock(PlayerHealth onPlayerThatLostStock)
     {
 
-        Debug.Log("Player lost 1 stock");
+        //Debug.Log("Player lost 1 stock");
         DeactivateBall();
         DeactivatePlayer(onPlayerThatLostStock);
         Invoke(nameof(RespawnBall), ballRespawnTimer);

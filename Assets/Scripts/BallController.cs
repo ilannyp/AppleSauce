@@ -15,7 +15,7 @@ public class BallController : MonoBehaviour
 
         lastHitter = player;
 
-        Debug.Log($"Last hitter: Player {player.PlayerNumber}");
+        //Debug.Log($"Last hitter: Player {player.PlayerNumber}");
 
     }
 
@@ -23,7 +23,7 @@ public class BallController : MonoBehaviour
     {
         if (lastHitter == null)
         {
-            Debug.Log("Ball Got reseted");
+            //Debug.Log("Ball Got reseted");
             return null;
         }
 

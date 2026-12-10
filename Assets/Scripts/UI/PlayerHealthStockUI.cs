@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -36,4 +37,35 @@ public class PlayerHealthStockUI : MonoBehaviour
         thirdStock.enabled = false;
     }
 
+    public void RegisterPlayer(PlayerHealth player)
+    {
+        player.OnEliminated += HandlePlayerEliminated;
+        player.OnHit += HandlePlayerOnHit;
+        player.OnLostStock += HandlePlayerLostStock;
+    }
+
+    private void HandlePlayerLostStock(PlayerHealth health)
+    {
+        if (health.CurrentStocks == 3)
+        {
+            FirstStockGone();
+        }
+        else if (health.CurrentStocks == 2)
+        {
+            SecondStockGone();
+        }
+        else if (health.CurrentStocks == 1)
+        {
+            ThirdStockGone();
+        }
+    }
+
+    private void HandlePlayerOnHit(PlayerHealth health)
+    {
+        //no hit counter ui yet
+    }
+
+    private void HandlePlayerEliminated(PlayerHealth health)
+    {
+    }
 }
