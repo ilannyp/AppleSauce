@@ -16,6 +16,8 @@ public class InGameSceneManager : MonoBehaviour
     private GameObject spawnedBall;
     [SerializeField] private PlayerHealthStockUI player1HealthStockUI;
     [SerializeField] private PlayerHealthStockUI player2HealthStockUI;
+    [SerializeField] PressButtonToJoinUI player1PressButtonToJoinUI;
+    [SerializeField] PressButtonToJoinUI player2PressButtonToJoinUI;
     private void OnEnable()
     {
         SceneManager.sceneLoaded += OnSceneLoaded;
@@ -35,6 +37,8 @@ public class InGameSceneManager : MonoBehaviour
         SpawnBall();
         player1HealthStockUI.Reset();
         player2HealthStockUI.Reset();
+        player1PressButtonToJoinUI.ShowText();
+        player2PressButtonToJoinUI.ShowText();
 
     }
 
@@ -56,10 +60,14 @@ public class InGameSceneManager : MonoBehaviour
         if (playerNumber == 1)
         {
             player1HealthStockUI.RegisterPlayer(player);
+            player1PressButtonToJoinUI.HideText();
+
         }
         else
         {
             player2HealthStockUI.RegisterPlayer(player);
+            player2PressButtonToJoinUI.HideText();
+
         }
     }
 
