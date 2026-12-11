@@ -42,5 +42,10 @@ public class NewAudioManager : MonoBehaviour
         AudioClip toPlay = audioClips[clipNum];
         PlaySound(toPlay);
     }
+    public void PlayWallHitSound()
+    {
+        AudioClip toPlay = audioClips[0];
+        PlaySound(toPlay);
+    }
     
 }
