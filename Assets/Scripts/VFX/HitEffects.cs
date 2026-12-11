@@ -13,7 +13,7 @@ public class HitEffects : MonoBehaviour
         
     }
     // Camera Shake
-    public void PlayHit(Vector2 hitDirection, float freezeDuration)
+    public void CSPlayHit(Vector2 hitDirection, float freezeDuration)
     {
         float strength = shakeStrength + freezeDuration * shakeFromFreeze;
 

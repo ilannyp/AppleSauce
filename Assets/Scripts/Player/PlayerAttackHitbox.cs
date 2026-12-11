@@ -35,8 +35,10 @@ public class PlayerAttackHitbox : MonoBehaviour
             // Ball freeze, camera shake and animations
             ballMovement.SetStateNames(playerController.gameObject.GetComponent<Animator>());
             ballMovement.GetComponent<Freeze>().FreezeObjects(freezeDuration);
-            hitEffects.PlayHit(ballMovement.ballDirection, freezeDuration);
+            hitEffects.CSPlayHit(ballMovement.ballDirection, freezeDuration);
             ballMovement.PlayBallAnimations(ballMovement.ballSpeed);
+            // Reset Freeze Duration for camera shake & effects
+            freezeDuration = 0;
         }
     }
 

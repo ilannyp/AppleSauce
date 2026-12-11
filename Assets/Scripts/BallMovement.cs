@@ -10,7 +10,6 @@ public class BallMovement : MonoBehaviour
     [SerializeField] BallController ballController;
     [SerializeField] Animator baseBallAnimator;
     [SerializeField] Animator secondaryBallAnimator;
-
     string charString = "";
 
     public void Reset()
@@ -20,9 +19,13 @@ public class BallMovement : MonoBehaviour
         maxBallSpeed = 90;
         ballSpeed = baseBallSpeed;
         ballController.Reset();
-    }
-      
 
+    }
+
+    private void OnDisable()
+    {
+
+    }
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -34,6 +37,7 @@ public class BallMovement : MonoBehaviour
         baseBallSpeed = 2;
         maxBallSpeed = 90;
         ballSpeed = baseBallSpeed;
+
     }
 
     void FixedUpdate()
@@ -69,6 +73,7 @@ public class BallMovement : MonoBehaviour
 
     public void PlayBallAnimations(float bs)
     {
+
         if(bs < maxBallSpeed*0.2f)
         {
             baseBallAnimator.Play("BallHit1", 0, 0.0f);
