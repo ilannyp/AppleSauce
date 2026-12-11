@@ -41,7 +41,7 @@ Material:
     - _ArmCount: 2
     - _BorderFade: 0.5
     - _KeepAspectRatio: 0
-    - _PixelDensity: 256
+    - _PixelDensity: 512
     - _SpinSpeed: 0.001
     - _Swirl2KeepAspect: 1
     - _Swirl2Radius: 0.23
