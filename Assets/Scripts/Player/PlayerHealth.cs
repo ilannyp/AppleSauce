@@ -14,7 +14,7 @@ public class PlayerHealth : MonoBehaviour
     [SerializeField] GameObject AttackHitBox;
     [SerializeField] GameObject PlayerHitBox;
     [SerializeField] Rigidbody2D rigidBody2D;
-
+    [SerializeField] PlayerVFX playerVFX;
 
     private int currentStocks;
     private int hitsTaken;
@@ -41,7 +41,7 @@ public class PlayerHealth : MonoBehaviour
         if (isEliminated) return;
 
         hitsTaken++;
-
+       
         //Debug.Log($"Player took a hit: {hitsTaken}/{hitsPerStock}");
         if (hitsTaken >= hitsPerStock)
         {
@@ -67,10 +67,11 @@ public class PlayerHealth : MonoBehaviour
 
     public void Deactivate()
     {
+        playerVFX.PlayDeathFX();
         rigidBody2D.bodyType = RigidbodyType2D.Kinematic;
-        GetComponent<PlayerController>().enabled = false;
         spriteRenderer.enabled = false;
         boxCollider2DForPlayer.enabled = false;
+        GetComponent<PlayerController>().enabled = false;
         AttackHitBox.SetActive(false);
         PlayerHitBox.SetActive(false);
     }
@@ -78,9 +79,10 @@ public class PlayerHealth : MonoBehaviour
     public void Activate()
     {
         rigidBody2D.bodyType = RigidbodyType2D.Dynamic;
-        GetComponent<PlayerController>().enabled = true;
         spriteRenderer.enabled = true;
         boxCollider2DForPlayer.enabled = true;
         PlayerHitBox.SetActive(true);
+        GetComponent<PlayerController>().enabled = true;
+
     }
 }

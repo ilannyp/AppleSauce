@@ -6,18 +6,20 @@ public class InGameSceneManager : MonoBehaviour
 {
     [SerializeField] GameObject ballPrefab;
     [SerializeField] Transform ballSpawnLocation;
-
     [SerializeField] Transform player1SpawnLocation;
     [SerializeField] Transform player2SpawnLocation;
 
-    [SerializeField] int ballRespawnTimer = 1;
+    [SerializeField] int ballRespawnTimer = 2;
     [SerializeField] float playerRespawnTimer = 2f;
-
     private GameObject spawnedBall;
     [SerializeField] private PlayerHealthStockUI player1HealthStockUI;
     [SerializeField] private PlayerHealthStockUI player2HealthStockUI;
     [SerializeField] PressButtonToJoinUI player1PressButtonToJoinUI;
     [SerializeField] PressButtonToJoinUI player2PressButtonToJoinUI;
+
+    [SerializeField] RuntimeAnimatorController knuckleAnim;
+    [SerializeField] RuntimeAnimatorController batAnim;
+
     private void OnEnable()
     {
         SceneManager.sceneLoaded += OnSceneLoaded;
@@ -62,15 +64,19 @@ public class InGameSceneManager : MonoBehaviour
             player1HealthStockUI.RegisterPlayer(player);
             player1PressButtonToJoinUI.HideText();
 
+            // Set the animator
+            player.GetComponent<Animator>().runtimeAnimatorController = knuckleAnim;
+            
         }
         else
         {
             player2HealthStockUI.RegisterPlayer(player);
             player2PressButtonToJoinUI.HideText();
 
+            // Set the animator
+            player.GetComponent<Animator>().runtimeAnimatorController = batAnim;
         }
     }
-
 
 
     private void HandlePlayerOnHit(PlayerHealth onHitPlayer)
@@ -147,6 +153,7 @@ public class InGameSceneManager : MonoBehaviour
     private void DeactivatePlayer(PlayerHealth player)
     {
         player.Deactivate();
+
     }
 
     private void RespawnPlayer(PlayerHealth player)

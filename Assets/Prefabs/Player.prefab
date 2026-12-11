@@ -18,6 +18,7 @@ GameObject:
   - component: {fileID: 8987684070880597057}
   - component: {fileID: 4599676370702154342}
   - component: {fileID: 4816146514662338806}
+  - component: {fileID: 5355858229159886850}
   m_Layer: 3
   m_Name: Player
   m_TagString: Player
@@ -93,6 +94,7 @@ MonoBehaviour:
   AttackHitBox: {fileID: 6106516266372437690}
   PlayerHitBox: {fileID: 1330058903114734441}
   rigidBody2D: {fileID: 1712852526063048211}
+  playerVFX: {fileID: 5355858229159886850}
 --- !u!114 &5615776223235875676
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -293,6 +295,19 @@ MonoBehaviour:
   animator: {fileID: 1454863092510913119}
   pauseAnimation: 0
   isFrozen: 0
+--- !u!114 &5355858229159886850
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 521802112702506761}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1487ac3b6afa93042a0e1bfff03e7971, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerVFX
+  animPrefab: {fileID: 8530732513334435750, guid: 4469b491ef15b9f42beeae4db1a7bb2d, type: 3}
 --- !u!1 &1330058903114734441
 GameObject:
   m_ObjectHideFlags: 0

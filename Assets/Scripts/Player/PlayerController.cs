@@ -43,6 +43,7 @@ public class PlayerController : MonoBehaviour
     bool canAttack;
     bool isAttacking;
     bool isFacingRight;
+    bool isDead;
 
 
 
@@ -64,6 +65,7 @@ public class PlayerController : MonoBehaviour
         canAttack = true;
         isAttacking = false;
         isFacingRight = true;
+        isDead = false;
     }
 
     public void OnMove(InputValue value)
@@ -122,7 +124,7 @@ public class PlayerController : MonoBehaviour
     {
         // Test Animator
          
-        Debug.Log("Move Input x: " + moveInput.x + ", y: " + moveInput.y);
+        //Debug.Log("Move Input x: " + moveInput.x + ", y: " + moveInput.y);
     }
     void CharacterAnimation()
     {
@@ -181,7 +183,6 @@ public class PlayerController : MonoBehaviour
         }
         animator.SetInteger("PlayerState", (int)currentState);
         float verticalVelocity = rb.linearVelocity.y;
-        //animator.SetFloat("velY", verticalVelocity);
         float targetHorizontalVelocity = moveInput.x * maxSpeed;
         // rate of change of velocity based on whether the player is accelerating or decelerating
         float rate = Mathf.Abs(targetHorizontalVelocity) > 0.01f ? accVelocity : decVelocity;
@@ -268,15 +269,14 @@ public class PlayerController : MonoBehaviour
             rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
         }
     }
-
-    public int whichCharacter()
+    private void OnDisable()
     {
-        if (animator.name == "KnuckleAnimator")
+        moveInput = Vector2.zero;
+
+        if (rb != null)
         {
-            return 1;
+            rb.linearVelocity = Vector2.zero;
         }
-        else
-            return 2;
     }
 }
 

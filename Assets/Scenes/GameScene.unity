@@ -1253,6 +1253,8 @@ MonoBehaviour:
   player2HealthStockUI: {fileID: 187461998}
   player1PressButtonToJoinUI: {fileID: 2130814848132136362}
   player2PressButtonToJoinUI: {fileID: 771918531}
+  knuckleAnim: {fileID: 9100000, guid: 26fd751c00e8cba43b2c1f70b28ae4e1, type: 2}
+  batAnim: {fileID: 9100000, guid: fff372a9f0ae46d4484c04cb34710388, type: 2}
 --- !u!1 &886739376
 GameObject:
   m_ObjectHideFlags: 0
@@ -2174,6 +2176,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1596183027}
     m_Modifications:
+    - target: {fileID: 590632952512247303, guid: ce7c84a505f5e214d96d9ed2b98446c6, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -5892563564050651404, guid: 70e5e7548141b574d9641f663a108dc0, type: 3}
     - target: {fileID: 1774299519297186849, guid: ce7c84a505f5e214d96d9ed2b98446c6, type: 3}
       propertyPath: m_Pivot.x
       value: 0
