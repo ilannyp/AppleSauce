@@ -4,6 +4,7 @@ public class PlayerAttackHitbox : MonoBehaviour
 {
     PlayerController playerController;
     [SerializeField] PlayerIdentity playerIdentity;
+    [SerializeField] NewAudioManager audioManager;
     BallMovement ballMovement;
     HitEffects hitEffects;
     public bool ballHit;
@@ -31,12 +32,12 @@ public class PlayerAttackHitbox : MonoBehaviour
             SetFreezeDuration();
             // Freeze Player
             freeze.FreezeObjects(freezeDuration);
-
             // Ball freeze, camera shake and animations
             ballMovement.SetStateNames(playerController.gameObject.GetComponent<Animator>());
             ballMovement.GetComponent<Freeze>().FreezeObjects(freezeDuration);
             hitEffects.CSPlayHit(ballMovement.ballDirection, freezeDuration);
             ballMovement.PlayBallAnimations(ballMovement.ballSpeed);
+            
             // Reset Freeze Duration for camera shake & effects
             freezeDuration = 0;
         }
@@ -46,23 +47,28 @@ public class PlayerAttackHitbox : MonoBehaviour
     {
         // Temp... Instead of hardcoded values change to based on velocity....
         float currentVel = ballMovement.ballSpeed;
-        if(currentVel >= 90)
+        if(currentVel >= 72)
         {
-            freezeDuration = 3.0f;
+            freezeDuration = 2.5f;
+            audioManager.PlaySoundWithInt(9);
         }
         else if(currentVel > 60)
         {
             freezeDuration = 2.0f;
+            audioManager.PlaySoundWithInt(Random.Range(2, 4));
         }
         else if(currentVel > 30)
         {
             freezeDuration = 1.0f;
+            audioManager.PlaySoundWithInt(Random.Range(0, 3));
         }
         else if(currentVel > 15)
         {
             freezeDuration = 0.3f;
+            audioManager.PlaySoundWithInt(Random.Range(0, 2));
         }
-        
+        else audioManager.PlaySoundWithInt(Random.Range(0, 2));
+
     }
 
 }

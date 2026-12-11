@@ -20,8 +20,9 @@ public class BallMovement : MonoBehaviour
         maxBallSpeed = 90;
         ballSpeed = baseBallSpeed;
         ballController.Reset();
-        bgController.ChangeTwist(15.1f);
-        bgController.ChangeSpinSpeed(1f);
+        //bgController.ChangeTwist(15.1f);
+        //bgController.ChangeSpinSpeed(1f);
+        bgController.ChangeShaderValues(1f, 15.1f, 0.001f);
     }
 
     private void OnDisable()
@@ -80,22 +81,19 @@ public class BallMovement : MonoBehaviour
         {
             baseBallAnimator.Play("BallHit1", 0, 0.0f);
             secondaryBallAnimator.Play(charString+"1", 0, 0.0f);
-            bgController.ChangeSpinSpeed(3.5f);
-            bgController.ChangeTwist(25.1f);
+            bgController.ChangeShaderValues(3.5f, 25.1f, 0.001f);
         }
         else if(bs < maxBallSpeed * 0.6f)
         {
             baseBallAnimator.Play("BallHit1", 0, 0.0f);
             secondaryBallAnimator.Play(charString+"2", 0, 0.0f);
-            bgController.ChangeSpinSpeed(9.5f);
-            bgController.ChangeTwist(55.1f);
+            bgController.ChangeShaderValues(9.5f, 55.1f, 0.02f);
         }
         else 
         {
             baseBallAnimator.Play("BallHit2", 0, 0.0f);
             secondaryBallAnimator.Play(charString + "3", 0, 0.0f);
-            bgController.ChangeSpinSpeed(15.5f);
-            bgController.ChangeTwist(180.1f);
+            bgController.ChangeShaderValues(15.5f, 180.1f, 0.06f);
         }
     }
 

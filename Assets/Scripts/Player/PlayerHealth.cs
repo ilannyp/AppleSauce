@@ -15,6 +15,7 @@ public class PlayerHealth : MonoBehaviour
     [SerializeField] GameObject PlayerHitBox;
     [SerializeField] Rigidbody2D rigidBody2D;
     [SerializeField] PlayerVFX playerVFX;
+    [SerializeField] NewAudioManager audioManager;
 
     private int currentStocks;
     private int hitsTaken;
@@ -41,7 +42,7 @@ public class PlayerHealth : MonoBehaviour
         if (isEliminated) return;
 
         hitsTaken++;
-       
+        audioManager.PlayImpactSound();
         //Debug.Log($"Player took a hit: {hitsTaken}/{hitsPerStock}");
         if (hitsTaken >= hitsPerStock)
         {

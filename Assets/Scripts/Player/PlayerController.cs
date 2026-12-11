@@ -27,7 +27,8 @@ public class PlayerController : MonoBehaviour
     BoxCollider2D playerHitbox;
     [SerializeField]
     PlayerAttackHitbox attackHitbox;
-
+    [SerializeField] 
+    NewAudioManager audioManager;
     [Header("Movement Settings")]
     [SerializeField]
     float maxSpeed;
@@ -95,14 +96,6 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-
-    private void OnTriggerEnter2D(Collider2D collision)
-    {
-        if (collision.gameObject.CompareTag("Ball"))
-        {
-            //Debug.Log("Hit Ball");
-        }
-    }
     private void OnCollisionStay2D(Collision2D collision)
     {
         if(collision.gameObject.CompareTag("Ground"))

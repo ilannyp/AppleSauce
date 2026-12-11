@@ -7,22 +7,24 @@ public class BackgroundScript : MonoBehaviour
     [SerializeField] Renderer spiralBG;
     private static int spiralSpinSpeed = Shader.PropertyToID("_Swirl2Speed");
     private static int spiralTwist = Shader.PropertyToID("_Swirl2Strength");
+    private static int galaxySpinSpeed = Shader.PropertyToID("_SpinSpeed");
 
     private MaterialPropertyBlock speedBlock;
     private MaterialPropertyBlock twirlBlock;
+    private MaterialPropertyBlock galaxySpinBlock;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         speedBlock = new MaterialPropertyBlock();
         twirlBlock = new MaterialPropertyBlock();
+        galaxySpinBlock = new MaterialPropertyBlock();
+    }
 
-        Material mat = spiralBG.sharedMaterial;
-        Debug.Log(
-            $"Mat={(mat ? mat.name : "NULL")} | " +
-            $"Shader={(mat ? mat.shader.name : "NULL")} | " +
-            $"Has_SpinSpeed={(mat && mat.HasProperty(spiralSpinSpeed))}",
-            this
-        );
+    public void ChangeShaderValues(float spiralSpeed,float spiralTwist,float galaxySpin)
+    {
+        ChangeSpinSpeed(spiralSpeed);
+        ChangeTwist(spiralTwist);
+        ChangeGalaxySpin(galaxySpin);
     }
 
     public void ChangeSpinSpeed(float newVal)
@@ -38,4 +40,11 @@ public class BackgroundScript : MonoBehaviour
         twirlBlock.SetFloat(spiralTwist, newVal);
         spiralBG.SetPropertyBlock(twirlBlock);
     }
+    public void ChangeGalaxySpin(float newVal)
+    {
+        spiralBG.GetPropertyBlock(galaxySpinBlock);
+        galaxySpinBlock.SetFloat(galaxySpinSpeed, newVal);
+        spiralBG.SetPropertyBlock(galaxySpinBlock);
+    }
+    
 }
