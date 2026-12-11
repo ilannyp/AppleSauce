@@ -15,15 +15,35 @@ public class ShockWaveManager : MonoBehaviour
     //[SerializeField] private Material _material;
     [SerializeField] private RawImage _rawImage;
 
-
+    private Camera _camera;
     private static int _waveDistanceFromCenter = Shader.PropertyToID("_waveDistanceFromCenter");
+    private GameObject gameBall;
 
+    public void SetGameBall(GameObject getGameBall)
+    {
+        gameBall = getGameBall;
+    }
 
     private void Awake() 
     {
         if (_rawImage == null)
         {
             Debug.LogError($"ShockWaveManager on '{gameObject.name}' is missing its RawImage reference!", this);
+        }
+
+        if (_camera != null) return;
+        {
+
+            GameObject cameraObject = GameObject.FindGameObjectWithTag("ShockWaveCamera");
+
+            if (cameraObject != null)
+            {
+                _camera = cameraObject.GetComponent<Camera>();
+            }
+            else
+            {
+                Debug.Log("no camera");
+            }
         }
     }
 
@@ -37,7 +57,10 @@ public class ShockWaveManager : MonoBehaviour
     [ContextMenu("ShockWave")]
     public void CallShockWave()
     {
-                _shockWaveCoroutine = StartCoroutine(ShockWaveAction(-0.1f, 1f));
+        _rawImage.material.SetVector("_RingSpawnPosition", gameBall.GetComponent<BallPositionToUV>().GetBallUVPosition());
+
+        _shockWaveCoroutine = StartCoroutine(ShockWaveAction(-0.1f, 1f));
+
     }
     
     private IEnumerator ShockWaveAction(float startPos, float endPos)

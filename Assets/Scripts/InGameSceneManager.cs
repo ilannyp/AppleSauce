@@ -23,6 +23,8 @@ public class InGameSceneManager : MonoBehaviour
     private PlayerHealth player1Health;
     private PlayerHealth player2Health;
 
+    [SerializeField] ShockWaveManager shockWaveManager;
+
     private void OnEnable()
     {
         SceneManager.sceneLoaded += OnSceneLoaded;
@@ -46,7 +48,7 @@ public class InGameSceneManager : MonoBehaviour
         player2HealthStockUI.Reset();
         player1PressButtonToJoinUI.ShowText();
         player2PressButtonToJoinUI.ShowText();
-
+        shockWaveManager.SetGameBall(spawnedBall);
 
 
     }
@@ -131,6 +133,8 @@ public class InGameSceneManager : MonoBehaviour
             ballPrefab,
             ballSpawnLocation.position,
             ballSpawnLocation.rotation);
+
+        spawnedBall.GetComponent<BallPositionToUV>().SetCamera();
     }
 
     private void RespawnBall()

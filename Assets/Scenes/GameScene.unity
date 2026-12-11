@@ -5000,6 +5000,7 @@ MonoBehaviour:
   player2PressButtonToJoinUI: {fileID: 771918531}
   knuckleAnim: {fileID: 9100000, guid: 26fd751c00e8cba43b2c1f70b28ae4e1, type: 2}
   batAnim: {fileID: 9100000, guid: fff372a9f0ae46d4484c04cb34710388, type: 2}
+  shockWaveManager: {fileID: 201447009}
 --- !u!1 &863996310
 GameObject:
   m_ObjectHideFlags: 0
@@ -5496,7 +5497,7 @@ GameObject:
   - component: {fileID: 1210524560}
   m_Layer: 0
   m_Name: ShockWaveCamera
-  m_TagString: Untagged
+  m_TagString: ShockWaveCamera
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

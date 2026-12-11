@@ -19,6 +19,7 @@ GameObject:
   - component: {fileID: 7548573531994218032}
   - component: {fileID: 7207181522486865132}
   - component: {fileID: 6641734431444325250}
+  - component: {fileID: 1735579539088403675}
   m_Layer: 9
   m_Name: Ball
   m_TagString: Ball
@@ -382,6 +383,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NewAudioManager
   audioClips:
   - {fileID: 8300000, guid: 149a408bfc43d3e439c167a20be7126f, type: 3}
+--- !u!114 &1735579539088403675
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4191152308243876132}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88bc9e9c9818c474f8b74d317dbde8df, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BallPositionToUV
 --- !u!1 &4603388804631416677
 GameObject:
   m_ObjectHideFlags: 0
