@@ -28,7 +28,9 @@ public class SubMenuManager : MonoBehaviour
 
     public void SetSubMenuState(int state)
     {
-        if((SubMenuStates)state < SubMenuStates.Clear_SMS)
+        Time.timeScale = 1;
+
+        if ((SubMenuStates)state < SubMenuStates.Clear_SMS)
         {
             if(submenuState != SubMenuStates.Clear_SMS)
                 submenu[(int)submenuState].SetActive(false);
@@ -64,7 +66,9 @@ public class SubMenuManager : MonoBehaviour
     }
     public void ExitMainMenu()
     {
-        if(GameStateManager.Instance)
+        Time.timeScale = 1;
+
+        if (GameStateManager.Instance)
             GameStateManager.Instance.SetGameState((int)GameStateManager.GameState.MainMenu_GS);
     }
     public void OnOpenPauseMenu(InputValue value)
