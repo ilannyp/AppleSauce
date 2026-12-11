@@ -50,7 +50,7 @@ Material:
     - _WaterSpeed: 0.1
     m_Colors:
     - White: {r: 1, g: 1, b: 1, a: 1}
-    - _Color: {r: 0.70126796, g: 0.5727127, b: 0.8490566, a: 1}
+    - _Color: {r: 1, g: 1, b: 1, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
 --- !u!114 &72055628250688751
