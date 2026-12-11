@@ -16,6 +16,7 @@ Shader "Custom/AnimatedGalaxy"
         _BorderFade ("Outer Border Fade", Range(0.0, 0.5)) = 0.25
 
         [Header(Independent Extra Swirl Layer)]
+        [Toggle] _Swirl2KeepAspect ("Keep Swirl 2 1:1 Circular", Float) = 1
         _SwirlTex ("Extra Swirl Texture", 2D) = "black" {}
         [HDR] _Swirl2Color ("Swirl 2 Tint", Color) = (1.0, 0.6, 1.8, 1)
         _Swirl2Center ("Swirl 2 Center (XY)", Vector) = (0.5, 0.5, 0, 0)
@@ -46,7 +47,8 @@ Shader "Custom/AnimatedGalaxy"
             {
                 float2 uv : TEXCOORD0;
                 float4 vertex : SV_POSITION;
-                nointerpolation float2 gridRes : TEXCOORD1; // Constant across entire mesh!
+                nointerpolation float2 gridRes : TEXCOORD1;
+                nointerpolation float aspect : TEXCOORD2;
             };
 
             float _PixelDensity;
@@ -63,6 +65,7 @@ Shader "Custom/AnimatedGalaxy"
             float _TwinkleSpeed;
             float _BorderFade;
 
+            float _Swirl2KeepAspect;
             sampler2D _SwirlTex;
             float4 _SwirlTex_ST;
             float4 _Swirl2Color;
@@ -94,6 +97,16 @@ Shader "Custom/AnimatedGalaxy"
                 return 1.0 - abs(frac(uv * 0.5) * 2.0 - 1.0);
             }
 
+            // Applies 1:1 aspect correction only when toggled on
+            float2 ToAspectUV(float2 uv, float aspect, float keepAspect)
+            {
+                if (keepAspect > 0.5)
+                {
+                    uv.x = (uv.x - 0.5) * aspect + 0.5;
+                }
+                return uv;
+            }
+
             v2f vert (appdata v)
             {
                 v2f o;
@@ -104,6 +117,8 @@ Shader "Custom/AnimatedGalaxy"
                 float scaleX = length(float3(unity_ObjectToWorld[0].x, unity_ObjectToWorld[1].x, unity_ObjectToWorld[2].x));
                 float scaleY = length(float3(unity_ObjectToWorld[0].y, unity_ObjectToWorld[1].y, unity_ObjectToWorld[2].y));
                 float aspect = scaleX / max(scaleY, 0.0001);
+
+                o.aspect = aspect;
 
                 float baseRes = floor(_PixelDensity);
                 o.gridRes = max(float2(baseRes, round(baseRes / aspect)), 1.0);
@@ -119,7 +134,7 @@ Shader "Custom/AnimatedGalaxy"
                     uv = (floor(uv * i.gridRes) + 0.5) / i.gridRes;
                 }
 
-                // 1. ORIGINAL GALAXY & STARS
+                // 1. ORIGINAL GALAXY & STARS (Follows the stretched rectangle aspect)
                 float2 centeredUV = uv - 0.5;
                 float dist = length(centeredUV);
                 
@@ -144,15 +159,17 @@ Shader "Custom/AnimatedGalaxy"
                 float twinkle = sin(_Time.y * _TwinkleSpeed + uv.x * 20.0) * 0.5 + 0.5;
                 float finalStars = (stars1 + stars2 * twinkle) * 1.5;
 
-                // 2. INDEPENDENT EXTRA SWIRL LAYER
-                float2 s2Center = _Swirl2Center.xy;
-                float s2Dist = length(uv - s2Center);
+                // 2. INDEPENDENT EXTRA SWIRL LAYER (Uses its own aspect rule)
+                float2 s2UV = ToAspectUV(uv, i.aspect, _Swirl2KeepAspect);
+                float2 s2Center = ToAspectUV(_Swirl2Center.xy, i.aspect, _Swirl2KeepAspect);
+                
+                float s2Dist = length(s2UV - s2Center);
                 float s2NormDist = saturate(s2Dist / max(_Swirl2Radius, 0.001));
                 
                 float s2Mask = 1.0 - smoothstep(0.0, 1.0, s2NormDist);
                 float s2Angle = (1.0 - s2NormDist) * _Swirl2Strength + (_Time.y * _Swirl2Speed);
                 
-                float2 s2SwirledUV = RotateUVAt(uv, s2Center, s2Angle);
+                float2 s2SwirledUV = RotateUVAt(s2UV, s2Center, s2Angle);
                 float2 s2TexUV = s2SwirledUV * _SwirlTex_ST.xy + _SwirlTex_ST.zw;
                 
                 fixed4 swirl2Sample = tex2Dlod(_SwirlTex, float4(SeamlessUV(s2TexUV), 0, 0));
