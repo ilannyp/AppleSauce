@@ -21,9 +21,8 @@ public class BallMovement : MonoBehaviour
         maxBallSpeed = 90;
         ballSpeed = baseBallSpeed;
         ballController.Reset();
-        //bgController.ChangeTwist(15.1f);
-        //bgController.ChangeSpinSpeed(1f);
         bgController.ChangeShaderValues(1f, 15.1f, 0.001f);
+        bgController.TurnFireOff();
     }
 
     private void OnDisable()

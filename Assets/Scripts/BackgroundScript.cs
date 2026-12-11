@@ -8,6 +8,8 @@ public class BackgroundScript : MonoBehaviour
     private static int spiralSpinSpeed = Shader.PropertyToID("_Swirl2Speed");
     private static int spiralTwist = Shader.PropertyToID("_Swirl2Strength");
     private static int galaxySpinSpeed = Shader.PropertyToID("_SpinSpeed");
+    [SerializeField] GameObject fireSprite1;
+    [SerializeField] GameObject fireSprite2;
 
     private MaterialPropertyBlock speedBlock;
     private MaterialPropertyBlock twirlBlock;
@@ -46,5 +48,14 @@ public class BackgroundScript : MonoBehaviour
         galaxySpinBlock.SetFloat(galaxySpinSpeed, newVal);
         spiralBG.SetPropertyBlock(galaxySpinBlock);
     }
-    
+    public void SetFireOn()
+    {
+        fireSprite1.SetActive(true);
+        fireSprite2.SetActive(true);
+    }
+    public void TurnFireOff()
+    {
+        fireSprite1.SetActive(false);
+        fireSprite2.SetActive(false);
+    }
 }
