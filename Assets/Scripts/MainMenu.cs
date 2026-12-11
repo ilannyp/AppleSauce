@@ -15,11 +15,11 @@ public class MainMenu : MonoBehaviour
     }
     public void button3()
     {
-        subMenuManager.SetSubMenuState((int)SubMenuManager.SubMenuStates.Settings_SMS);
     }
     public void button4()
     {
-        //subMenuManager.SetSubMenuState((int)SubMenuManager.SubMenuStates.Settings_SMS);
+        
+
     }
 
 }

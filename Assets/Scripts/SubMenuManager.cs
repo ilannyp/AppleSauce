@@ -11,7 +11,7 @@ public class SubMenuManager : MonoBehaviour
     public enum SubMenuStates
     {
         PauseMenu_SMS = 0,
-        Settings_SMS,
+        CreditMenu_SMS,
         Controls_SMS,
         Clear_SMS,
         GameEnd_SMS,
