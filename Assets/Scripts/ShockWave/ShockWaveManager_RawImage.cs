@@ -28,16 +28,12 @@ public class ShockWaveManager : MonoBehaviour
 
     private void Update()
     {
-        // REMOVE THIS IN FINAL BUILD JUST RUN CallShockWave()
-        if (Keyboard.current.spaceKey.wasPressedThisFrame)
-        {
-            Debug.Log("I pressed Space");
-            CallShockWave();
-        }
+       
     }
-    
+
 
     // CALL THIS TO SHOCKWAVE
+    [ContextMenu("ShockWave")]
     public void CallShockWave()
     {
         _shockWaveCoroutine = StartCoroutine(ShockWaveAction(-0.1f, 1f));
