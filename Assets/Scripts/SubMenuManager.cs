@@ -69,6 +69,7 @@ public class SubMenuManager : MonoBehaviour
     }
     public void OnOpenPauseMenu(InputValue value)
     {
+        //Debug.Log(value.ToString());
         if (value.isPressed && submenuState != SubMenuStates.GameEnd_SMS)
         {
             if (GameStateManager.Instance && GameStateManager.Instance.GetGameState() == GameStateManager.GameState.Game_GS)
@@ -76,14 +77,17 @@ public class SubMenuManager : MonoBehaviour
                 if (submenuState == SubMenuStates.Clear_SMS)
                 {
                     SetSubMenuState((int)SubMenuStates.PauseMenu_SMS);
+                    Time.timeScale = 0;
                 }
                 else
                 {
+                    Time.timeScale = 1;
                     SetSubMenuState((int)SubMenuStates.Clear_SMS);
                 }
             }
             else if (GameStateManager.Instance && GameStateManager.Instance.GetGameState() == GameStateManager.GameState.MainMenu_GS)
             {
+                Time.timeScale = 1;
                 SetSubMenuState((int)SubMenuStates.Clear_SMS);
             }
         }
