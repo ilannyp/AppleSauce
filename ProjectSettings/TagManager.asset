@@ -21,7 +21,7 @@ TagManager:
   - Ball
   - WaterSurface
   - ForegroundWallRender
-  - 
+  - Shockwave
   - 
   - 
   - 
@@ -48,7 +48,7 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
-  - name: CameraSortingLayer
+  - name: Shockwave
     uniqueID: 1581617379
     locked: 0
   m_RenderingLayers:
