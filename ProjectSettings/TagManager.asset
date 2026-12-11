@@ -19,8 +19,8 @@ TagManager:
   - BG
   - Wall
   - Ball
-  - 
-  - 
+  - WaterSurface
+  - ForegroundWallRender
   - 
   - 
   - 
