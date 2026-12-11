@@ -3,9 +3,6 @@ using UnityEngine;
 
 public class BallMovement : MonoBehaviour
 {
-    bool roundStarted;
-    bool isHit;
-    bool whoLastHit;
     Rigidbody2D rb;
     [SerializeField] public Vector2 ballDirection;
     [SerializeField] public float ballSpeed;
@@ -18,8 +15,6 @@ public class BallMovement : MonoBehaviour
 
     public void Reset()
     {
-        isHit = false;
-        roundStarted = false;
         ballDirection = new Vector2(0f, -1f);
         baseBallSpeed = 2;
         maxBallSpeed = 90;
@@ -30,8 +25,6 @@ public class BallMovement : MonoBehaviour
 
     private void Awake()
     {
-        isHit = false;
-        roundStarted = false;
         rb = GetComponent<Rigidbody2D>();
     }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -72,12 +65,6 @@ public class BallMovement : MonoBehaviour
             ballSpeed += 3;
             ballSpeed = Mathf.Clamp(ballSpeed, baseBallSpeed, maxBallSpeed);
         }
-    }
-
-
-    public void SetWhoLastHit(bool who)
-    {
-        whoLastHit = who;   
     }
 
     public void PlayBallAnimations(float bs)

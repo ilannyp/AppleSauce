@@ -122,7 +122,7 @@ public class PlayerController : MonoBehaviour
     {
         // Test Animator
          
-        //Debug.Log("Move Input x: " + moveInput.x + ", y: " + moveInput.y);
+        Debug.Log("Move Input x: " + moveInput.x + ", y: " + moveInput.y);
     }
     void CharacterAnimation()
     {

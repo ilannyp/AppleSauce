@@ -68,7 +68,8 @@ public class PlayerHealth : MonoBehaviour
     public void Deactivate()
     {
         rigidBody2D.bodyType = RigidbodyType2D.Kinematic;
-        spriteRenderer.enabled = false ;
+        GetComponent<PlayerController>().enabled = false;
+        spriteRenderer.enabled = false;
         boxCollider2DForPlayer.enabled = false;
         AttackHitBox.SetActive(false);
         PlayerHitBox.SetActive(false);
@@ -77,10 +78,9 @@ public class PlayerHealth : MonoBehaviour
     public void Activate()
     {
         rigidBody2D.bodyType = RigidbodyType2D.Dynamic;
-
+        GetComponent<PlayerController>().enabled = true;
         spriteRenderer.enabled = true;
         boxCollider2DForPlayer.enabled = true;
-        AttackHitBox.SetActive(true);
         PlayerHitBox.SetActive(true);
     }
 }
