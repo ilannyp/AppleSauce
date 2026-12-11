@@ -60,6 +60,6 @@ Material:
     - _waveDistanceFromCenter: 1
     m_Colors:
     - White: {r: 1, g: 1, b: 1, a: 1}
-    - _RingSpawnPosition: {r: 0.05485228, g: 0.29655612, b: 0, a: 0}
+    - _RingSpawnPosition: {r: 0.53618747, g: 0.46111724, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
