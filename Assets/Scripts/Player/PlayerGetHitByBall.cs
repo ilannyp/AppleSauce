@@ -4,7 +4,7 @@ public class PlayerGetHitByBall : MonoBehaviour
 {
     [SerializeField] private PlayerIdentity owner;
     [SerializeField] private PlayerHealth playerHealth;
-    
+
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (!other.CompareTag("Ball"))

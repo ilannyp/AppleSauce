@@ -85,4 +85,9 @@ public class PlayerHealth : MonoBehaviour
         GetComponent<PlayerController>().enabled = true;
 
     }
+
+    public void SetHitBoxOn(bool state)
+    {
+        PlayerHitBox.SetActive(state);
+    }
 }

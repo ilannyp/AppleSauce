@@ -20,6 +20,9 @@ public class InGameSceneManager : MonoBehaviour
     [SerializeField] RuntimeAnimatorController knuckleAnim;
     [SerializeField] RuntimeAnimatorController batAnim;
 
+    private PlayerHealth player1Health;
+    private PlayerHealth player2Health;
+
     private void OnEnable()
     {
         SceneManager.sceneLoaded += OnSceneLoaded;
@@ -32,6 +35,8 @@ public class InGameSceneManager : MonoBehaviour
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
+        player1Health = null;
+        player2Health = null;
         //Debug.Log("Main Game Scene Loaded: " + scene.name);
 
         GameStateManager.Instance.MatchStart();
@@ -42,13 +47,6 @@ public class InGameSceneManager : MonoBehaviour
         player1PressButtonToJoinUI.ShowText();
         player2PressButtonToJoinUI.ShowText();
 
-    }
-
-    public void ResetGameState()
-    {
-        //reset ball location
-
-        //reset player location
 
 
     }
@@ -63,7 +61,7 @@ public class InGameSceneManager : MonoBehaviour
         {
             player1HealthStockUI.RegisterPlayer(player);
             player1PressButtonToJoinUI.HideText();
-
+            player1Health = player;
             // Set the animator
             player.GetComponent<Animator>().runtimeAnimatorController = knuckleAnim;
             
@@ -72,6 +70,7 @@ public class InGameSceneManager : MonoBehaviour
         {
             player2HealthStockUI.RegisterPlayer(player);
             player2PressButtonToJoinUI.HideText();
+            player2Health = player;
 
             // Set the animator
             player.GetComponent<Animator>().runtimeAnimatorController = batAnim;
@@ -121,6 +120,8 @@ public class InGameSceneManager : MonoBehaviour
         //determine winner
         //update game state
         //show win screen
+        player1Health.SetHitBoxOn(false); 
+        player2Health.SetHitBoxOn(false);
 
     }
 
