@@ -10,6 +10,7 @@ public class BallMovement : MonoBehaviour
     [SerializeField] BallController ballController;
     [SerializeField] Animator baseBallAnimator;
     [SerializeField] Animator secondaryBallAnimator;
+    [SerializeField] NewAudioManager audioManager;
     BackgroundScript bgController;
     string charString = "";
 
@@ -62,6 +63,8 @@ public class BallMovement : MonoBehaviour
                 ballDirection.x = -ballDirection.x;
             else
                 ballDirection.y = -ballDirection.y;
+
+            audioManager.PlayWallHitSound();
         }
     }
 
