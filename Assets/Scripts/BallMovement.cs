@@ -10,6 +10,7 @@ public class BallMovement : MonoBehaviour
     [SerializeField] BallController ballController;
     [SerializeField] Animator baseBallAnimator;
     [SerializeField] Animator secondaryBallAnimator;
+    BackgroundScript bgController;
     string charString = "";
 
     public void Reset()
@@ -19,7 +20,8 @@ public class BallMovement : MonoBehaviour
         maxBallSpeed = 90;
         ballSpeed = baseBallSpeed;
         ballController.Reset();
-
+        bgController.ChangeTwist(15.1f);
+        bgController.ChangeSpinSpeed(1f);
     }
 
     private void OnDisable()
@@ -37,7 +39,7 @@ public class BallMovement : MonoBehaviour
         baseBallSpeed = 2;
         maxBallSpeed = 90;
         ballSpeed = baseBallSpeed;
-
+        bgController = FindAnyObjectByType<BackgroundScript>();
     }
 
     void FixedUpdate()
@@ -78,16 +80,22 @@ public class BallMovement : MonoBehaviour
         {
             baseBallAnimator.Play("BallHit1", 0, 0.0f);
             secondaryBallAnimator.Play(charString+"1", 0, 0.0f);
+            bgController.ChangeSpinSpeed(3.5f);
+            bgController.ChangeTwist(25.1f);
         }
         else if(bs < maxBallSpeed * 0.6f)
         {
             baseBallAnimator.Play("BallHit1", 0, 0.0f);
             secondaryBallAnimator.Play(charString+"2", 0, 0.0f);
+            bgController.ChangeSpinSpeed(9.5f);
+            bgController.ChangeTwist(55.1f);
         }
         else 
         {
             baseBallAnimator.Play("BallHit2", 0, 0.0f);
             secondaryBallAnimator.Play(charString + "3", 0, 0.0f);
+            bgController.ChangeSpinSpeed(15.5f);
+            bgController.ChangeTwist(180.1f);
         }
     }
 
