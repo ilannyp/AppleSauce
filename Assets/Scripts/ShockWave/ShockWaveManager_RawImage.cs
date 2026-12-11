@@ -18,6 +18,7 @@ public class ShockWaveManager : MonoBehaviour
 
     private static int _waveDistanceFromCenter = Shader.PropertyToID("_waveDistanceFromCenter");
 
+
     private void Awake() 
     {
         if (_rawImage == null)
@@ -36,7 +37,7 @@ public class ShockWaveManager : MonoBehaviour
     [ContextMenu("ShockWave")]
     public void CallShockWave()
     {
-        _shockWaveCoroutine = StartCoroutine(ShockWaveAction(-0.1f, 1f));
+                _shockWaveCoroutine = StartCoroutine(ShockWaveAction(-0.1f, 1f));
     }
     
     private IEnumerator ShockWaveAction(float startPos, float endPos)

@@ -5,6 +5,7 @@ public class PlayerAttackHitbox : MonoBehaviour
     PlayerController playerController;
     [SerializeField] PlayerIdentity playerIdentity;
     [SerializeField] NewAudioManager audioManager;
+    ShockWaveManager swManager;
     BallMovement ballMovement;
     HitEffects hitEffects;
     public bool ballHit;
@@ -14,6 +15,7 @@ public class PlayerAttackHitbox : MonoBehaviour
     {
         playerController = GetComponentInParent<PlayerController>();
         ballMovement = FindAnyObjectByType<BallMovement>();
+        swManager = FindAnyObjectByType<ShockWaveManager>();
         freeze = playerController.GetComponent<Freeze>();
         hitEffects = GetComponent<HitEffects>();
         ballHit = false;
@@ -37,7 +39,7 @@ public class PlayerAttackHitbox : MonoBehaviour
             ballMovement.GetComponent<Freeze>().FreezeObjects(freezeDuration);
             hitEffects.CSPlayHit(ballMovement.ballDirection, freezeDuration);
             ballMovement.PlayBallAnimations(ballMovement.ballSpeed);
-            
+
             // Reset Freeze Duration for camera shake & effects
             freezeDuration = 0;
         }
@@ -51,11 +53,13 @@ public class PlayerAttackHitbox : MonoBehaviour
         {
             freezeDuration = 2.5f;
             audioManager.PlaySoundWithInt(9);
+            swManager.CallShockWave();
         }
         else if(currentVel > 60)
         {
             freezeDuration = 2.0f;
             audioManager.PlaySoundWithInt(Random.Range(2, 4));
+            swManager.CallShockWave();
         }
         else if(currentVel > 30)
         {

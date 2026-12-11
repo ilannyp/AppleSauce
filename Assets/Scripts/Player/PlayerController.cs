@@ -44,9 +44,6 @@ public class PlayerController : MonoBehaviour
     bool canAttack;
     bool isAttacking;
     bool isFacingRight;
-    bool isDead;
-
-
 
     Freeze playerFreeze;
     Animator animator;
@@ -66,7 +63,6 @@ public class PlayerController : MonoBehaviour
         canAttack = true;
         isAttacking = false;
         isFacingRight = true;
-        isDead = false;
     }
 
     public void OnMove(InputValue value)
