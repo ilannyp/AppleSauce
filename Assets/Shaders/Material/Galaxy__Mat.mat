@@ -41,9 +41,9 @@ Material:
     - _BorderFade: 0.5
     - _PixelDensity: 256
     - _SpinSpeed: 0.001
-    - _Swirl2Radius: 0.23
+    - _Swirl2Radius: 1
     - _Swirl2Speed: 1
-    - _Swirl2Strength: 13.74
+    - _Swirl2Strength: 54.6
     - _SwirlRadius: 0.5
     - _SwirlStrength: 2.04
     - _TwinkleSpeed: 0.01
